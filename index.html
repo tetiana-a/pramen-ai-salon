@@ -200,16 +200,17 @@ summary::after{content:"+";font:400 30px/1 "Bodoni Moda",serif}details[open] sum
 
 <style>
 #kontakt{background:linear-gradient(120deg,#f6dcb6,var(--copper) 70%,#b9683a);color:var(--ink)}
-.con{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px)}
+.con{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px)}
 form{background:#fffaf5;border-radius:28px;padding:clamp(20px,3vw,38px);box-shadow:6px 7px 0 #8c4a26,30px 40px 50px #5b2f1c55}
 form label{display:block;font-weight:600;margin:0 0 6px}form input,form select,form textarea{width:100%;font:400 16px/1.4 Figtree,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #b98b70;border-radius:12px;padding:12px 14px;min-height:50px;margin-bottom:16px;color-scheme:light}
 form .cta{margin-top:4px}#msg{margin-top:14px;font-weight:500}
 .con dl{margin:30px 0 0}.con dt{font-size:15px}.con dd{margin:0 0 16px;font-size:19px;font-weight:600;overflow-wrap:anywhere}
+.arch{display:block;width:100%;max-width:430px;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:220px 220px 32px 32px;margin-top:34px;box-shadow:0 0 0 1.5px #fff8,0 0 0 11px #ffffff3d,0 34px 50px #5b2f1c66}
 footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:15px;color:var(--soft)}
 @media(max-width:800px){.con{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="kontakt"><div class="in con"><div><h2>Chcete ji ve svém salonu?</h2><p class="lead">Napište mi pár vět o svém salonu. Ukážu vám, s čím pomůže, a cenu budete znát předem.</p>
-<dl><dt>Telegram</dt><dd><a href="https://t.me/tetiana_kotolup">@tetiana_kotolup</a></dd><dt>E-mail</dt><dd><a href="mailto:tetiana.kotolup.global@gmail.com">tetiana.kotolup.global@gmail.com</a></dd><dt>Portfolio</dt><dd><a href="https://tetianakotolup.com">tetianakotolup.com</a></dd></dl></div>
+<dl><dt>Telegram</dt><dd><a href="https://t.me/tetiana_kotolup">@tetiana_kotolup</a></dd><dt>E-mail</dt><dd><a href="mailto:tetiana.kotolup.global@gmail.com">tetiana.kotolup.global@gmail.com</a></dd><dt>Portfolio</dt><dd><a href="https://tetianakotolup.com">tetianakotolup.com</a></dd></dl><img class="arch" src="foto/praha.jpg" width="960" height="1280" loading="lazy" alt="Usměvavá žena s dlouhými blond vlnami v salonu"><p class="note" style="margin-top:22px">Fotografii vytvořila umělá inteligence.</p></div>
 <form id="form"><label for="f-studio">Název salonu a město</label><input id="f-studio" required maxlength="100" autocomplete="organization">
 <label for="f-kanal">Kde vám klientky píšou nejčastěji</label><select id="f-kanal"><option>Instagram</option><option>WhatsApp</option><option>Facebook Messenger</option><option>Telegram</option><option>Telefon a SMS</option><option>Rezervační systém</option></select>
 <label for="f-text">Co vás na objednávání nejvíc zdržuje</label><textarea id="f-text" rows="4" maxlength="800"></textarea>
@@ -293,7 +294,7 @@ $('form').onsubmit=e=>{e.preventDefault();const a=document.createElement('a');a.
 $('copy').onclick=()=>navigator.clipboard.writeText(text()).then(()=>$('msg').textContent='Text je zkopírovaný. Vložte ho do e-mailu.',()=>$('msg').textContent='Kopírování se nepovedlo. Napište prosím přímo na uvedený e-mail.');
 
 /* ---- 3D galerie ---- */
-{const F=[['profil','Žena s dlouhými lesklými vlasy z profilu'],['zada','Dlouhé vlnité vlasy zezadu'],['vlna','Detail lesklé vlny vlasů'],['pohyb','Měděné vlasy a hedvábná halenka'],['detail','Detail měděných vln']],n=10,sp=$('spin');
+{const F=[['praha','Usměvavá žena s blond vlnami v pražském salonu'],['profil','Žena s dlouhými lesklými vlasy z profilu'],['zada','Dlouhé vlnité vlasy zezadu'],['vlna','Detail lesklé vlny vlasů'],['detail','Detail měděných vln']],n=10,sp=$('spin');
 sp.innerHTML=[...Array(n)].map((_,i)=>`<img src="foto/${F[i%5][0]}.jpg" alt="${i<5?F[i][1]:''}" draggable="false" width="600" height="800" style="transform:rotateY(${i*36}deg) translateZ(var(--z))">`).join('');
 const im=[...sp.children];let a=-12,goal=null,vel=0,drag=null,vis=true,rf=0,last=0;
 const paint=()=>{sp.style.transform=`translateZ(calc(var(--z)*-1)) rotateX(-5deg) rotateY(${a}deg)`;im.forEach((e,i)=>{const c=Math.cos((i*36+a)*Math.PI/180);e.style.filter=`brightness(${(.34+.66*Math.max(0,(c+.35)/1.35)).toFixed(2)})`})};
