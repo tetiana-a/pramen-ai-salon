@@ -11,7 +11,8 @@ Landing page and interactive demo for an AI receptionist that answers clients in
 - **Playable booking.** Visitors choose a service as the client, confirm it in the stylist's cabinet and see the slot appear in the calendar. All data is made up and nothing is sent.
 - **Living hero photo.** A WebGL shader moves the hair, adds depth parallax and copper dust.
 - **3D hair.** 9,500 strands (about 4,000 on phones) drawn in raw WebGL 2 and reacting to the pointer.
-- **3D photo ring and solid shape cards** built with CSS 3D.
+- **3D photo ring, floating glass cards and iPhone-style liquid-glass buttons** built with CSS 3D and backdrop filters.
+- **Glass droplets** in the hero that refract the photo behind them in real time.
 - **Time calculator** and an enquiry form that prepares a Telegram message. The form stores and sends nothing by itself.
 
 ![Booking demo](docs/ukazka.jpg)
