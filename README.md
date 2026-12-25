@@ -40,7 +40,8 @@ python3 -m http.server 8000
 
 ## Notes
 
-- Photos were generated with AI and do not show real clients.
+- Gallery photos come from Pexels under the [Pexels License](https://www.pexels.com/license/) and are illustrative: [Katia Damyan](https://www.pexels.com/photo/blonde-woman-standing-with-arms-crossed-in-dress-19908487/), [Alexander Krivitskiy](https://www.pexels.com/photo/shallow-focus-photo-of-hair-4066506/), [Konstantin Mishchenko](https://www.pexels.com/photo/a-woman-in-black-lace-top-with-curly-hair-6100174/), [Angel Rondon](https://www.pexels.com/photo/a-woman-with-long-wavy-hair-27604284/), [cottonbro studio](https://www.pexels.com/photo/photo-of-a-person-s-hand-touching-blond-hair-7440131/). Two of them were colour graded.
+- The hero photo and the portrait next to the form were generated with AI. Nobody in the photos is a client.
 - Animations stop when the visitor prefers reduced motion.
 
 ## Author

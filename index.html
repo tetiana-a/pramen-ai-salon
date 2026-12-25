@@ -145,7 +145,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:32px;height:32px;m
 </style>
 <section class="band" id="galerie"><div class="in"><h2>Vypadá i mluví jako váš salon</h2><p class="lead">Fotky, barvy i způsob psaní upravím podle vás. Galerií můžete otáčet prstem.</p></div>
 <div class="ring" id="ring" role="group" aria-label="Galerie fotografií"><div class="spin" id="spin"></div></div>
-<div class="turn"><button class="btn" type="button" id="prev" aria-label="Předchozí fotografie">←</button><button class="btn" type="button" id="next" aria-label="Další fotografie">→</button></div><p class="note">Fotografie vytvořila umělá inteligence.</p></section>
+<div class="turn"><button class="btn" type="button" id="prev" aria-label="Předchozí fotografie">←</button><button class="btn" type="button" id="next" aria-label="Další fotografie">→</button></div><p class="note">Ilustrační fotografie z Pexels: <a href="https://www.pexels.com/photo/blonde-woman-standing-with-arms-crossed-in-dress-19908487/">Katia Damyan</a>, <a href="https://www.pexels.com/photo/shallow-focus-photo-of-hair-4066506/">Alexander Krivitskiy</a>, <a href="https://www.pexels.com/photo/a-woman-in-black-lace-top-with-curly-hair-6100174/">Konstantin Mishchenko</a>, <a href="https://www.pexels.com/photo/a-woman-with-long-wavy-hair-27604284/">Angel Rondon</a>, <a href="https://www.pexels.com/photo/photo-of-a-person-s-hand-touching-blond-hair-7440131/">cottonbro studio</a></p></section>
 
 <style>
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:52px;list-style:none;padding:0;position:relative}
@@ -294,8 +294,8 @@ $('form').onsubmit=e=>{e.preventDefault();const a=document.createElement('a');a.
 $('copy').onclick=()=>navigator.clipboard.writeText(text()).then(()=>$('msg').textContent='Text je zkopírovaný. Vložte ho do e-mailu.',()=>$('msg').textContent='Kopírování se nepovedlo. Napište prosím přímo na uvedený e-mail.');
 
 /* ---- 3D galerie ---- */
-{const F=[['praha','Usměvavá žena s blond vlnami v pražském salonu'],['profil','Žena s dlouhými lesklými vlasy z profilu'],['zada','Dlouhé vlnité vlasy zezadu'],['vlna','Detail lesklé vlny vlasů'],['detail','Detail měděných vln']],n=10,sp=$('spin');
-sp.innerHTML=[...Array(n)].map((_,i)=>`<img src="foto/${F[i%5][0]}.jpg" alt="${i<5?F[i][1]:''}" draggable="false" width="600" height="800" style="transform:rotateY(${i*36}deg) translateZ(var(--z))">`).join('');
+{const F=[['19908487','Žena s dlouhými blond vlnami v saténových šatech'],['4066506','Detail hladkých lesklých vlasů'],['6100174','Žena s bohatými karamelovými vlnami'],['27604284','Žena s dlouhými hnědými vlasy a světlými konci'],['7440131','Ruka kadeřníka upravuje blond vlasy']],n=10,sp=$('spin');
+sp.innerHTML=[...Array(n)].map((_,i)=>`<img src="foto/pexels-${F[i%5][0]}.jpg" alt="${i<5?F[i][1]:''}" draggable="false" width="744" height="992" style="transform:rotateY(${i*36}deg) translateZ(var(--z))">`).join('');
 const im=[...sp.children];let a=-12,goal=null,vel=0,drag=null,vis=true,rf=0,last=0;
 const paint=()=>{sp.style.transform=`translateZ(calc(var(--z)*-1)) rotateX(-5deg) rotateY(${a}deg)`;im.forEach((e,i)=>{const c=Math.cos((i*36+a)*Math.PI/180);e.style.filter=`brightness(${(.34+.66*Math.max(0,(c+.35)/1.35)).toFixed(2)})`})};
 const tick=t=>{rf=0;const d=Math.min(50,t-last);last=t;if(goal!==null){a+=(goal-a)*.12;if(Math.abs(goal-a)<.1){a=goal;goal=null}}else if(drag===null){a+=vel;vel*=.95;if(!calm)a-=d*.007}paint();if(vis&&(!calm||goal!==null||Math.abs(vel)>.02))rf=requestAnimationFrame(tick)};
