@@ -139,6 +139,9 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:32px;height:32px;m
 .ring{--w:290px;--z:500px;height:500px;margin-top:34px;perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none}.ring:active{cursor:grabbing}
 .spin{position:relative;width:var(--w);height:calc(var(--w)*4/3);margin:44px auto 0;transform-style:preserve-3d}
 .spin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:22px;box-shadow:0 0 0 1.5px #e9b27f66;backface-visibility:visible;pointer-events:none}
+.hudba{position:fixed;right:16px;bottom:16px;z-index:21;min-height:48px;padding:8px 20px;color:#fffaf3;background:linear-gradient(160deg,rgb(84 46 31/.88),rgb(34 16 11/.88))}
+.hudba-yt{position:fixed;right:16px;bottom:76px;z-index:21;width:300px;height:200px;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 20px 50px #0e0604a0}
+.hudba-yt[hidden]{display:none}.hudba-yt iframe{width:100%;height:100%;border:0}
 .turn{display:flex;justify-content:center;gap:12px}.turn .btn{width:56px;padding:0;font-size:22px}
 #galerie .note{text-align:center;margin:18px auto 0;color:var(--soft)}
 @media(max-width:700px){.ring{--w:172px;--z:300px;height:320px}}
@@ -218,6 +221,14 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 28px;just
 <p id="msg" role="status"></p><p class="note">Formulář nic sám neodesílá. Zprávu odešlete vy v Telegramu nebo e-mailem.</p></form></div></section>
 </main>
 <footer><span>Pramen, portfoliový projekt Tetiany Kotolup</span><a href="#uvod">Zpět nahoru</a></footer>
+<div class="hudba-yt" id="hudbaYt" hidden></div>
+<button class="btn hudba" id="hudba" type="button" aria-pressed="false">♪ Hudba</button>
+<script>
+/* Skladba se přehrává z oficiálního kanálu interpreta na YouTube; před klepnutím se nic nenačítá */
+document.getElementById('hudba').addEventListener('click',e=>{const d=document.getElementById('hudbaYt'),on=d.hidden;d.hidden=!on;
+d.innerHTML=on?'<iframe src="https://www.youtube-nocookie.com/embed/WQzG7A60PPI?autoplay=1&loop=1&playlist=WQzG7A60PPI&rel=0" title="Blue Foundation – Eyes On Fire (Skeler Remix), YouTube" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>':'';
+e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'✕ Vypnout hudbu':'♪ Hudba'});
+</script>
 
 <script>
 {
