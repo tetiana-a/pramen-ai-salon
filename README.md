@@ -8,6 +8,7 @@ Landing page and interactive demo for an AI receptionist that answers clients in
 
 ## What the site shows
 
+- **Your salon's website in seconds.** The visitor types the salon name and picks one of four styles; a sample website shows the name at once, the assistant books a client at 22:14 and the owner confirms it. One button carries the name and style into the enquiry.
 - **Playable booking.** Visitors choose a service as the client, confirm it in the stylist's cabinet and see the slot appear in the calendar. All data is made up and nothing is sent.
 - **Living hero photo.** A WebGL shader moves the hair, adds depth parallax and copper dust.
 - **Living hair and vault photos.** WebGL shaders move the strands, turn the vault wheel in a seamless loop and run light over the metal.
@@ -17,8 +18,9 @@ Landing page and interactive demo for an AI receptionist that answers clients in
 - **Four languages and two themes.** Texts live in `i18n.js`; the choice is remembered, and `?lang=en` links straight to a language.
 - **3D photo ring, floating glass cards and iPhone-style liquid-glass buttons** built with CSS 3D and backdrop filters.
 - **Glass droplets** in the hero that refract the photo behind them in real time.
-- **Time calculator** and an enquiry form that prepares a Telegram message. The form stores and sends nothing by itself.
+- **Time calculator** and an enquiry form that opens WhatsApp, e-mail or Telegram with the message ready. The form stores nothing.
 
+![Your website preview](docs/web.jpg)
 ![Booking demo](docs/ukazka.jpg)
 ![Pricing](docs/cena.jpg)
 ![Features](docs/funkce.jpg)

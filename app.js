@@ -52,9 +52,32 @@ function ask(){const D=L.d,c=kc(S[st.s][st.l]),v=[D.names[3],`${D.sv[st.s]}, ${D
  $('yes').onclick=()=>{rail(st.d,'new');box(D.okH,D.okP);say(fill(D.okM,{t:fill(D.at,{d:dn(st.d),h:st.h}),s:D.sv[st.s],c}));again()};
  $('no').onclick=()=>{rail(st.d);box(D.badH,D.badP);say(D.badM);again()}}
 
+/* ---- náhled webu: jméno salonu a styl se hned propíšou do ukázky ---- */
+const snimky=['19908487','6100174','7440131','27604284'];let styl=null,casy=[];
+const jmeno=()=>$('w-jmeno').value.trim()||L.wPh;
+function nahled(){const n=jmeno(),W=L.w,s=styl??0,slug=n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ $('nahled').dataset.s=s;for(const e of document.querySelectorAll('.w-n'))e.textContent=n;$('w-url').textContent=(slug||'salon')+'.cz';
+ $('w-nav').textContent=W.nav.join('   ');$('w-tag').textContent=W.tag;$('w-book').textContent=W.book;if(!$('w-foto').src.includes(snimky[s]))$('w-foto').src=`foto/pexels-${snimky[s]}.jpg`;
+ $('w-sv').innerHTML=W.sv.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+ $('w-you').textContent=W.you;$('w-nt').textContent=W.nT;$('w-np').textContent=W.nP;$('w-ok').textContent=W.nB;$('w-ok').disabled=false;
+ $('w-styly').innerHTML=L.styles.map((x,i)=>`<label><input type="radio" name="styl" value="${i}"${i===s?' checked':''}><i></i>${x}</label>`).join('')}
+/* rozhovor se přehraje po zprávách, potom přijde oznámení kadeřnici */
+function hraj(){casy.forEach(clearTimeout);const W=L.w,z=[[fill(W.hi,{n:jmeno()}),0],[W.q,1],[W.a,0]],o=$('nahled');o.classList.remove('nova');$('w-chat').replaceChildren();
+ const add=([t,me])=>{const p=document.createElement('p');p.textContent=t;if(me)p.className='me';$('w-chat').append(p)};
+ casy=z.map((m,i)=>setTimeout(add,calm?0:300+i*1100,m));casy.push(setTimeout(()=>o.classList.add('nova'),calm?0:3700))}
+$('w-jmeno').oninput=()=>{nahled();const p=$('w-chat').firstChild;if(p)p.textContent=fill(L.w.hi,{n:jmeno()})};
+$('w-styly').onchange=e=>{styl=+e.target.value;nahled();$('w-styly').querySelector(':checked').focus();hraj()};
+$('w-ok').onclick=()=>{$('w-ok').textContent=L.w.nOk;$('w-ok').disabled=true;const p=document.createElement('p');p.textContent=L.w.done;$('w-chat').append(p)};
+$('w-chci').onclick=()=>{styl??=0;$('f-balicek').selectedIndex=3;$('f-studio').value=$('w-jmeno').value.trim()||$('f-studio').value;$('kontakt').scrollIntoView();$('f-studio').focus({preventScroll:true})};
+new IntersectionObserver((e,ob)=>{if(e[0].isIntersecting){ob.disconnect();hraj()}},{threshold:.35}).observe($('nahled'));
+/* na telefonu drží výzvu dole, kromě úvodu a kontaktu */
+{const v={};const ob=new IntersectionObserver(e=>{for(const x of e)v[x.target.id]=x.isIntersecting;$('lista').classList.toggle('je',!v.uvod&&!v.kontakt)});ob.observe($('uvod'));ob.observe($('kontakt'))}
+
 /* ---- poptávka ---- */
-const text=()=>fill(L.fText,{p:$('f-balicek').value,s:$('f-studio').value.trim(),k:$('f-kanal').value,t:$('f-text').value.trim()});
-$('form').onsubmit=e=>{e.preventDefault();const a=document.createElement('a');a.href='https://t.me/tetiana_kotolup?text='+encodeURIComponent(text());a.textContent=L.fOpen;a.target='_blank';a.rel='noopener';$('msg').replaceChildren(L.fOk+' ',a)};
+const text=()=>fill(L.fText,{p:$('f-balicek').value+(styl!==null&&$('f-balicek').selectedIndex===3?' ('+L.wStyle+': '+L.styles[styl]+')':''),s:$('f-studio').value.trim(),k:$('f-kanal').value,t:$('f-text').value.trim()});
+$('form').onsubmit=e=>{e.preventDefault();const t=encodeURIComponent(text()),v=e.submitter?.value||'wa';$('msg').textContent=L.fOk;
+ if(v==='mail')location.href='mailto:tetiana.kotolup.global@gmail.com?subject='+encodeURIComponent(L.title)+'&body='+t;
+ else open((v==='tg'?'https://t.me/tetiana_kotolup?text=':'https://wa.me/420608317700?text=')+t,'_blank','noopener')};
 $('copy').onclick=()=>navigator.clipboard.writeText(text()).then(()=>$('msg').textContent=L.fCopied,()=>$('msg').textContent=L.fFail);
 
 /* ---- 3D galerie ---- */
@@ -82,10 +105,11 @@ function lang(l){L=I18N[l]||I18N.cs;l=I18N[l]?l:'cs';root.lang=l;mem('pramen-lan
  $('safe').innerHTML=L.safe.map(([h,p])=>`<li><h3>${h}</h3><p>${p}</p></li>`).join('');
  $('faq').innerHTML=L.faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
  $('vs').innerHTML=`<div class="hd"><b></b><span>${L.vsH[0]}</span><em>${L.vsH[1]}</em></div>`+L.vs.map(([a,b,c])=>`<div><b>${a}</b><span>${b}</span><em>${c}</em></div>`).join('');
- $('packs').innerHTML=L.packs.map(([n,w,p,e,li,b],i)=>`<article class="pack${i===1?' on':''}">${i===1?`<mark>${L.best}</mark>`:''}<h3>${n}</h3><p class="who">${w}</p><p class="cena">${p}</p><p class="eur">${e}${i<2?', '+L.once:''}</p><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn${i===1?' fill':''}" type="button">${b}</button></article>`).join('');
+ $('packs').innerHTML=L.packs.map(([n,w,p,e,li,b],i)=>`<article class="pack${i===2?' on':''}">${i===2?`<mark>${L.best}</mark>`:''}<h3>${n}</h3><p class="who">${w}</p><p class="cena">${p}</p><p class="eur">${e}${i<2?', '+L.once:''}</p><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn${i===2?' fill':''}" type="button">${b}</button></article>`).join('');
  const bal=Math.max(0,$('f-balicek').selectedIndex);$('f-balicek').replaceChildren(...[L.f0x,...L.packs.map(p=>p[0]+', '+p[2])].map(x=>new Option(x,x)));$('f-balicek').selectedIndex=bal;
  $('packs').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{$('f-balicek').selectedIndex=i+1;$('kontakt').scrollIntoView();$('f-studio').focus({preventScroll:true})});
  const k=Math.max(0,$('f-kanal').selectedIndex);$('f-kanal').replaceChildren(...L.f2o.map(x=>new Option(x,x)));$('f-kanal').selectedIndex=k;
+ $('w-jmeno').placeholder=L.wPh;nahled();if($('w-chat').firstChild)hraj();
  [...sp.children].forEach((e,i)=>e.alt=i<5?L.alts[i]:'');$('msg').textContent='';hudbaText();calc();begin(true)}
 for(const b of document.querySelectorAll('[data-l]'))b.onclick=()=>lang(b.dataset.l);
 
