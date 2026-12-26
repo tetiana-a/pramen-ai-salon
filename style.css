@@ -68,7 +68,9 @@ h1{font-size:clamp(44px,6vw,84px)}
 .how b{display:block;font-size:19px;font-weight:500;line-height:1.25}.how span{display:block;margin-top:4px;color:#f6e3d2}
 .hero .lead{max-width:36ch;font-size:20px;color:#f6e3d2}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:48px}.how li{padding:16px 20px;border-radius:24px}.hero{min-height:0;padding-top:min(92vw,460px);background:var(--bg)}.hero canvas{height:min(116vw,560px);-webkit-mask:linear-gradient(#000 62%,#0000);mask:linear-gradient(#000 62%,#0000)}.hero .txt{width:auto;padding-block:56px 34px;background:linear-gradient(#0b060500,var(--bg) 110px)}}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:48px}.how li{padding:16px 20px;border-radius:24px}}
+@media(max-width:1000px){.hero{min-height:0;padding-top:min(92vw,460px);background:var(--bg)}.hero canvas{height:min(116vw,560px);-webkit-mask:linear-gradient(#000 62%,#0000);mask:linear-gradient(#000 62%,#0000)}.hero .txt{width:auto;padding-block:56px 34px;background:linear-gradient(#0b060500,var(--bg) 110px)}}
+@media(min-width:1001px) and (max-width:1400px){.hero .txt{width:44%}}
 
 /* ---- ukázka ---- */
 .demo{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(28px,5vw,76px);margin-top:48px;align-items:center;perspective:1600px}

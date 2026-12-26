@@ -69,7 +69,7 @@ $('w-jmeno').oninput=()=>{nahled();const p=$('w-chat').firstChild;if(p)p.textCon
 $('w-styly').onchange=e=>{styl=+e.target.value;nahled();$('w-styly').querySelector(':checked').focus();hraj()};
 $('w-ok').onclick=()=>{$('w-ok').textContent=L.w.nOk;$('w-ok').disabled=true;const p=document.createElement('p');p.textContent=L.w.done;$('w-chat').append(p)};
 $('w-chci').onclick=()=>{styl??=0;$('f-balicek').selectedIndex=3;$('f-studio').value=$('w-jmeno').value.trim()||$('f-studio').value;$('kontakt').scrollIntoView();$('f-studio').focus({preventScroll:true})};
-new IntersectionObserver((e,ob)=>{if(e[0].isIntersecting){ob.disconnect();hraj()}},{threshold:.35}).observe($('nahled'));
+new IntersectionObserver((e,ob)=>{if(e[0].isIntersecting){ob.disconnect();if(!$('w-chat').firstChild)hraj()}},{threshold:.35}).observe($('nahled'));
 /* na telefonu drží výzvu dole, kromě úvodu a kontaktu */
 {const v={};const ob=new IntersectionObserver(e=>{for(const x of e)v[x.target.id]=x.isIntersecting;$('lista').classList.toggle('je',!v.uvod&&!v.kontakt)});ob.observe($('uvod'));ob.observe($('kontakt'))}
 
