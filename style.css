@@ -158,8 +158,8 @@ summary::after{content:"+";font:300 28px/1 var(--sans);color:var(--acc)}details[
 #linie{position:absolute;inset:0;width:100%;height:100%}
 .konec>:not(canvas){position:relative}
 .con{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px)}
-form{border-radius:28px;padding:clamp(22px,3vw,42px);background:rgb(20 11 8/.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--hair),0 40px 80px #00000066}
-[data-theme=light] form{background:rgb(255 253 250/.82);box-shadow:inset 0 0 0 1px var(--hair),0 40px 70px #8a4a2426}
+form{border-radius:28px;padding:clamp(22px,3vw,42px);background:rgb(18 10 7/.90);box-shadow:inset 0 0 0 1px var(--hair),0 40px 80px #00000066}
+[data-theme=light] form{background:rgb(255 253 250/.93);box-shadow:inset 0 0 0 1px var(--hair),0 40px 70px #8a4a2426}
 form label{display:block;font-weight:500;margin:0 0 4px}form input,form select,form textarea{width:100%;font:400 16px/1.4 var(--sans);color:var(--tx);background:none;border:0;border-bottom:1px solid var(--copper);border-radius:0;padding:12px 2px;min-height:50px;margin-bottom:24px;transition:border-color .3s,box-shadow .3s}
 form :is(input,select,textarea):focus{outline:0;border-color:var(--acc);box-shadow:0 1px 0 var(--acc)}form select option{background:var(--card);color:var(--tx)}
 form .cta{margin-top:4px}#msg{margin:14px 0 6px;font-weight:500}form .btn:not(.fill){box-shadow:inset 0 0 0 1px var(--copper)}
@@ -167,6 +167,12 @@ form .cta{margin-top:4px}#msg{margin:14px 0 6px;font-weight:500}form .btn:not(.f
 .arch{display:block;width:100%;max-width:380px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:220px 220px 28px 28px;margin-top:44px;outline:1px solid var(--copper);outline-offset:12px;margin-left:13px}
 footer{padding:28px max(5vw,16px) 90px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:15px;color:var(--mut)}
 @media(max-width:800px){.con{grid-template-columns:minmax(0,1fr)}.arch{width:calc(100% - 26px)}}
+
+/* ---- úsporný režim pro slabší počítače (zapíná app.js) ---- */
+.lite :is(.btn,.gl,.top){backdrop-filter:none;-webkit-backdrop-filter:none}
+.lite .how li{background:linear-gradient(160deg,#6b4a3ce0,#2b1813e0)}
+.lite .top{background:linear-gradient(160deg,#3a2016f5,#100806f5)}[data-theme=light].lite .top{background:#fdf8f3f5}
+.lite .sh{animation:none}
 
 /* ---- hudba a stopa myši ---- */
 .hudba{position:fixed;right:16px;bottom:16px;z-index:21;min-height:48px;padding:8px 20px;color:#fffaf3;background:linear-gradient(160deg,rgb(84 46 31/.88),rgb(34 16 11/.88))}

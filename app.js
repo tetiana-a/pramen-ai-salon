@@ -96,6 +96,10 @@ if(!calm&&matchMedia('(hover:hover)').matches)for(const e of document.querySelec
  e.addEventListener('pointermove',v=>{const r=e.getBoundingClientRect();o.style.setProperty('--ry',((v.clientX-r.left)/r.width-.5)*2*k+'deg');o.style.setProperty('--rx',-((v.clientY-r.top)/r.height-.5)*2*k+'deg')});
  e.addEventListener('pointerleave',()=>{o.style.removeProperty('--ry');o.style.removeProperty('--rx')})}
 
+/* ---- tempo: na slabším počítači sníží rozlišení pláten a vypne rozmazané sklo ---- */
+let Q=1,ema=16,cnt=0,lastT=0;const resizers=[];
+function pace(ms){const d=ms-lastT;lastT=ms;if(d<=0||d>250)return;ema+=(d-ema)*.08;if(++cnt>40&&ema>36&&Q>.5){Q=Q>.8?.72:.5;root.classList.add('lite');ema=16;cnt=0;resizers.forEach(f=>f())}}
+
 /* ---- živé fotografie (WebGL): cv plátno, src fotka, frag barva bodu u, ax/ay ukotvení výřezu ---- */
 const HEAD='precision highp float;varying vec2 v;uniform sampler2D I;uniform vec2 S,O,P;uniform float T;\n';
 function foto(cv,src,frag,ax,ay,dust){
@@ -107,15 +111,15 @@ const q=gl.createBuffer(),d=gl.createBuffer(),N=innerWidth<760?50:110;gl.bindBuf
 gl.bindBuffer(gl.ARRAY_BUFFER,d);gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from({length:N*4},(_,i)=>i%4<2?Math.random()*2-1:Math.random()),gl.STATIC_DRAW);
 const loc=(p,s)=>Object.fromEntries([...s].map(n=>[n,gl.getUniformLocation(p,n)])),UA=loc(A,'SOPT'),UB=B&&loc(B,'PTD'),aA=gl.getAttribLocation(A,'a'),aB=B?gl.getAttribLocation(B,'a'):0;
 let on=true,rf=0,x=0,y=0,tx=0,ty=0,ready=false,dp=1;const im=new Image();
-const size=()=>{const b=cv.getBoundingClientRect();dp=Math.min(devicePixelRatio||1,1.75);cv.width=Math.max(1,b.width*dp);cv.height=Math.max(1,b.height*dp);gl.viewport(0,0,cv.width,cv.height)};
-const draw=t=>{rf=0;if(!ready)return;t/=1000;x+=(tx-x)*.06;y+=(ty-y)*.06;const r=cv.width/cv.height/(im.width/im.height),sx=Math.min(1,r),sy=Math.min(1,1/r);
+const size=()=>{const b=cv.getBoundingClientRect();dp=Math.min(devicePixelRatio||1,1.5)*Q;cv.width=Math.max(1,b.width*dp);cv.height=Math.max(1,b.height*dp);gl.viewport(0,0,cv.width,cv.height)};
+const draw=t=>{rf=0;if(!ready)return;pace(t);t/=1000;x+=(tx-x)*.06;y+=(ty-y)*.06;const r=cv.width/cv.height/(im.width/im.height),sx=Math.min(1,r),sy=Math.min(1,1/r);
  gl.disable(gl.BLEND);gl.useProgram(A);gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.enableVertexAttribArray(aA);gl.vertexAttribPointer(aA,2,gl.FLOAT,false,0,0);
  gl.uniform2f(UA.S,sx,sy);gl.uniform2f(UA.O,(1-sx)*ax,(1-sy)*ay);gl.uniform2f(UA.P,x,y);gl.uniform1f(UA.T,t);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
  if(B){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(B);gl.bindBuffer(gl.ARRAY_BUFFER,d);gl.enableVertexAttribArray(aB);gl.vertexAttribPointer(aB,4,gl.FLOAT,false,0,0);gl.uniform2f(UB.P,x,y);gl.uniform1f(UB.T,t);gl.uniform1f(UB.D,dp);gl.drawArrays(gl.POINTS,0,N)}
  if(on&&!calm)rf=requestAnimationFrame(draw)};
 const kick=()=>{if(!rf)rf=requestAnimationFrame(draw)};
 im.onload=()=>{try{gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);ready=true;size();kick()}catch{cv.remove()}};im.src=src;
-new ResizeObserver(()=>{size();kick()}).observe(cv);new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)kick()}).observe(cv);
+resizers.push(size);new ResizeObserver(()=>{size();kick()}).observe(cv);new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)kick()}).observe(cv);
 cv.parentElement.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();tx=(e.clientX-b.left)/b.width*2-1;ty=(e.clientY-b.top)/b.height*2-1;if(!calm){cv.parentElement.style.setProperty('--px',tx);cv.parentElement.style.setProperty('--py',ty)}});
 cv.addEventListener('webglcontextlost',()=>cv.remove());
 }
@@ -172,10 +176,10 @@ void main(){vec2 u=v*S+O;u+=P*.005;u=(u-.5)*.985+.5;vec2 p=u*Z;float r=length(p-
  gl_FragColor=vec4(c,1.);}`,.02,.45,true);
 
 /* ---- tenké linie v závěru: tři stuhy vlasových čar, které se kroutí a uhýbají kurzoru ---- */
-{const cv=$('linie'),c=cv.getContext('2d'),small=innerWidth<760,K=small?16:30,M=small?28:56;let w=0,h=0,on=false,rf=0,mx=-999,my=-999,ex=0;
+{const cv=$('linie'),c=cv.getContext('2d');let K,M,w=0,h=0,on=false,rf=0,mx=-999,my=-999,ex=0;
 const R=[[.20,.10,.9,.00,['#dc8d55','#f3d3a6','#b0563f']],[.55,.16,1.2,2.1,['#8e5bd0','#ecb27f','#e27a8f']],[.86,.09,.8,4.2,['#4fb0b5','#f3d3a6','#dc8d55']]];
-const size=()=>{const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.75);w=b.width;h=b.height;cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0)};
-const draw=ms=>{rf=0;const t=ms/1000,light=root.dataset.theme==='light';c.clearRect(0,0,w,h);c.lineWidth=.8;
+const size=()=>{const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5)*Math.max(.72,Q);w=b.width;h=b.height;K=w<760?16:Q<1?18:26;M=w<760?28:Q<1?44:56;cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0)};
+const draw=ms=>{rf=0;pace(ms);const t=ms/1000;c.clearRect(0,0,w,h);c.lineWidth=.9;
  for(const [y0,am,f,ph,col] of R){const g=c.createLinearGradient(0,0,w,0);g.addColorStop(0,col[0]+'00');col.forEach((x,i)=>g.addColorStop(.18+i*.32,x));g.addColorStop(1,col[2]+'00');c.strokeStyle=g;
   for(let i=0;i<K;i++){const o=i/(K-1)-.5;c.globalAlpha=.8*(1-Math.abs(o)*1.3);c.beginPath();
    for(let j=0;j<=M;j++){const s=j/M,x=s*w,tw=Math.cos(s*5*f+t*.22+ph);
@@ -185,7 +189,7 @@ const draw=ms=>{rf=0;const t=ms/1000,light=root.dataset.theme==='light';c.clearR
    c.stroke()}}
  ex*=.985;if(on&&!calm)rf=requestAnimationFrame(draw)};
 const kick=()=>{if(!rf)rf=requestAnimationFrame(draw)};
-new ResizeObserver(()=>{size();kick()}).observe(cv);new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)kick()}).observe(cv);
+resizers.push(size);new ResizeObserver(()=>{size();kick()}).observe(cv);new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)kick()}).observe(cv);
 cv.parentElement.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;ex=Math.min(1,ex+.08)});
 if(calm)$('mode').addEventListener('click',kick)}
 
