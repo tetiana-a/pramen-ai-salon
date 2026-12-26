@@ -12,12 +12,15 @@ Landing page and interactive demo for an AI receptionist that answers clients in
 - **Living hero photo.** A WebGL shader moves the hair, adds depth parallax and copper dust.
 - **Living hair and vault photos.** WebGL shaders move the strands, turn the vault wheel in a seamless loop and run light over the metal.
 - **Fine lines.** Hair-thin ribbons in the closing section and a multicoloured thread trail behind the mouse.
+- **Background that follows the music.** When the track plays, the photos, glow and lines change colour gently on the beat, on phones too.
+- **Clear pricing.** A today / with Pramen comparison, three packages, and a calculator that shows the monthly cost of messaging and the payback time. Each package button fills in the enquiry.
 - **Four languages and two themes.** Texts live in `i18n.js`; the choice is remembered, and `?lang=en` links straight to a language.
 - **3D photo ring, floating glass cards and iPhone-style liquid-glass buttons** built with CSS 3D and backdrop filters.
 - **Glass droplets** in the hero that refract the photo behind them in real time.
 - **Time calculator** and an enquiry form that prepares a Telegram message. The form stores and sends nothing by itself.
 
 ![Booking demo](docs/ukazka.jpg)
+![Pricing](docs/cena.jpg)
 ![Features](docs/funkce.jpg)
 ![Gallery](docs/galerie.jpg)
 ![Vault](docs/bezpeci.jpg)
@@ -33,6 +36,8 @@ Landing page and interactive demo for an AI receptionist that answers clients in
 | Calendar | Google Calendar |
 
 Tested live from the first message to the calendar event. Reminders, cancellations and service outages were tested in a mocked environment. The workflow itself, tokens and client data are not in this repository.
+
+Fonts (Cormorant Garamond, Figtree, Onest) are served from `pisma/` under the SIL Open Font License.
 
 ## Run it
 

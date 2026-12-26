@@ -19,13 +19,16 @@ cal:'<rect x="12" y="20" width="96" height="88" rx="12" fill="#26140f"/><path d=
 const shape=[['moon','170px 170px 26px 26px'],['len','70px'],['photo','150px 26px 150px 26px'],['ok','26px 150px 26px 150px'],['bell','50%'],['cal','26px 26px 170px 170px']];
 $('shapes').innerHTML=shape.map(([i,r])=>`<div class="sh" data-tilt="14" style="--r:${r}"><div class="sol">${[5,4,3,2,1].map(n=>`<i style="transform:translateZ(${-n*5}px)"></i>`).join('')}<div class="gl"></div><div class="face"><svg viewBox="0 0 120 120" aria-hidden="true">${ic[i]}</svg><h3></h3><p></p></div></div></div>`).join('');
 
-/* ---- kalkulačka ---- */
+/* ---- kalkulačka: návratnost počítá s cenou balíčku Salon a s polovinou převzatých zpráv ---- */
+const SALON=11300,kc=n=>nf(n)+' Kč';
 const calc=()=>{const q=+$('q').value,t=+$('t').value,h=Math.round(q*t*4.33/60);$('qo').textContent=nf(q);$('to').textContent=nf(t);$('hrs').textContent=nf(h);$('hrst').textContent=L.hours[new Intl.PluralRules(L.loc).select(h)];
- for(const e of [$('q'),$('t')])e.style.setProperty('--v',(e.value-e.min)/(e.max-e.min)*100+'%')};
-$('q').oninput=$('t').oninput=calc;
+ const r=+$('r').value,mo=q*t*4.33/60*r,w=Math.max(1,Math.round(SALON/(mo/2)*4.33));$('ro').textContent=kc(r);$('calcM').textContent=fill(L.calcM,{m:kc(Math.round(mo/100)*100)});
+ $('calcB').textContent=w>52?L.calcX:fill(L.calcB,{w:new Intl.NumberFormat(L.loc,{style:'unit',unit:'week',unitDisplay:'long'}).format(w).replace('неделя','неделю')});
+ for(const e of [$('q'),$('t'),$('r')])e.style.setProperty('--v',(e.value-e.min)/(e.max-e.min)*100+'%')};
+$('q').oninput=$('t').oninput=$('r').oninput=calc;
 
 /* ---- ukázka rezervace ---- */
-const S=[[2400,2900,3400,3],[1600,1900,2300,2],[1900,2300,2700,2]],kc=n=>nf(n)+' Kč';
+const S=[[2400,2900,3400,3],[1600,1900,2300,2],[1900,2300,2700,2]];
 const days=[];for(let d=new Date(),i=1;days.length<2;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(x.getDay()%7&&x.getDay()!==6)days.push(x)}
 const dn=d=>d.toLocaleDateString(L.loc,{weekday:'long',day:'numeric',month:'long'});
 let st,run=0;
@@ -50,7 +53,7 @@ function ask(){const D=L.d,c=kc(S[st.s][st.l]),v=[D.names[3],`${D.sv[st.s]}, ${D
  $('no').onclick=()=>{rail(st.d);box(D.badH,D.badP);say(D.badM);again()}}
 
 /* ---- poptávka ---- */
-const text=()=>fill(L.fText,{s:$('f-studio').value.trim(),k:$('f-kanal').value,t:$('f-text').value.trim()});
+const text=()=>fill(L.fText,{p:$('f-balicek').value,s:$('f-studio').value.trim(),k:$('f-kanal').value,t:$('f-text').value.trim()});
 $('form').onsubmit=e=>{e.preventDefault();const a=document.createElement('a');a.href='https://t.me/tetiana_kotolup?text='+encodeURIComponent(text());a.textContent=L.fOpen;a.target='_blank';a.rel='noopener';$('msg').replaceChildren(L.fOk+' ',a)};
 $('copy').onclick=()=>navigator.clipboard.writeText(text()).then(()=>$('msg').textContent=L.fCopied,()=>$('msg').textContent=L.fFail);
 
@@ -78,6 +81,10 @@ function lang(l){L=I18N[l]||I18N.cs;l=I18N[l]?l:'cs';root.lang=l;mem('pramen-lan
  $('steps').innerHTML=L.steps.map(([h,p],i)=>`<li><b>${i+1}</b><h3>${h}</h3><p>${p}</p></li>`).join('');
  $('safe').innerHTML=L.safe.map(([h,p])=>`<li><h3>${h}</h3><p>${p}</p></li>`).join('');
  $('faq').innerHTML=L.faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+ $('vs').innerHTML=`<div class="hd"><b></b><span>${L.vsH[0]}</span><em>${L.vsH[1]}</em></div>`+L.vs.map(([a,b,c])=>`<div><b>${a}</b><span>${b}</span><em>${c}</em></div>`).join('');
+ $('packs').innerHTML=L.packs.map(([n,w,p,e,li,b],i)=>`<article class="pack${i===1?' on':''}">${i===1?`<mark>${L.best}</mark>`:''}<h3>${n}</h3><p class="who">${w}</p><p class="cena">${p}</p><p class="eur">${e}${i<2?', '+L.once:''}</p><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn${i===1?' fill':''}" type="button">${b}</button></article>`).join('');
+ const bal=Math.max(0,$('f-balicek').selectedIndex);$('f-balicek').replaceChildren(...[L.f0x,...L.packs.map(p=>p[0]+', '+p[2])].map(x=>new Option(x,x)));$('f-balicek').selectedIndex=bal;
+ $('packs').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{$('f-balicek').selectedIndex=i+1;$('kontakt').scrollIntoView();$('f-studio').focus({preventScroll:true})});
  const k=Math.max(0,$('f-kanal').selectedIndex);$('f-kanal').replaceChildren(...L.f2o.map(x=>new Option(x,x)));$('f-kanal').selectedIndex=k;
  [...sp.children].forEach((e,i)=>e.alt=i<5?L.alts[i]:'');$('arch').alt=L.arch;$('msg').textContent='';hudbaText();calc();begin(true)}
 for(const b of document.querySelectorAll('[data-l]'))b.onclick=()=>lang(b.dataset.l);
@@ -85,7 +92,15 @@ for(const b of document.querySelectorAll('[data-l]'))b.onclick=()=>lang(b.datase
 /* ---- hudba: hraje z YouTube vydavatele, před klepnutím se nic nenačítá ---- */
 const yt=$('hudbaYt');
 function hudbaText(){const on=!yt.hidden;const t=on?L.musicOff:L.music;$('hudba').innerHTML=`${on?'✕':'♪'}<span>&nbsp;${t}</span>`;$('hudba').setAttribute('aria-label',t);$('hudba').setAttribute('aria-pressed',on)}
-$('hudba').onclick=()=>{yt.hidden=!yt.hidden;yt.innerHTML=yt.hidden?'':'<iframe src="https://www.youtube-nocookie.com/embed/NBttaljVrYI?autoplay=1&loop=1&playlist=NBttaljVrYI&rel=0" title="Lost Knights – U&amp;I, YouTube" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>';hudbaText()};
+$('hudba').onclick=()=>{yt.hidden=!yt.hidden;song.on=false;root.classList.remove('hraje');yt.innerHTML=yt.hidden?'':'<iframe src="https://www.youtube-nocookie.com/embed/NBttaljVrYI?enablejsapi=1&autoplay=1&loop=1&playlist=NBttaljVrYI&rel=0" title="Lost Knights – U&amp;I, YouTube" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>';hudbaText();const f=yt.firstChild;if(f)f.onload=()=>f.contentWindow.postMessage('{"event":"listening","id":1}','https://www.youtube-nocookie.com')};
+/* přehrávač hlásí čas skladby; z něj se počítá takt (121 úderů za minutu) */
+const song={on:false,t:0,at:0,amt:0,last:0};
+addEventListener('message',e=>{if(e.origin!=='https://www.youtube-nocookie.com'||yt.hidden)return;let i;try{i=JSON.parse(e.data).info}catch{return}if(!i)return;
+ if(typeof i.currentTime==='number'){song.t=i.currentTime;song.at=performance.now()}if(typeof i.playerState==='number'){song.on=i.playerState===1;root.classList.toggle('hraje',song.on);if(song.on)hum()}});
+/* vrací [jak moc hudba působí 0–1, síla úderu 0–1] */
+function takt(ms){const d=Math.min(100,ms-song.last);if(d>0){song.last=ms;song.amt+=((song.on?1:0)-song.amt)*Math.min(1,d/700)}
+ const b=(song.t+(ms-song.at)/1000)*121/60;return[song.amt,song.on?Math.exp(-(((b%1)+1)%1)*3.2):0]}
+function hum(){if(calm)return;const f=ms=>{$('aura').style.setProperty('--puls',takt(ms)[1].toFixed(2));if(song.on)requestAnimationFrame(f)};requestAnimationFrame(f)}
 lang(new URLSearchParams(location.search).get('lang')||mem('pramen-lang')||'cs');
 
 /* ---- lesk skla pod prstem ---- */
@@ -101,7 +116,7 @@ let Q=1,ema=16,cnt=0,lastT=0;const resizers=[];
 function pace(ms){const d=ms-lastT;lastT=ms;if(d<=0||d>250)return;ema+=(d-ema)*.08;if(++cnt>18&&ema>36&&Q>.5){Q=Q>.8?.72:.5;root.classList.add('lite');ema=16;cnt=0;resizers.forEach(f=>f())}}
 
 /* ---- živé fotografie (WebGL): cv plátno, src fotka, frag barva bodu u, ax/ay ukotvení výřezu ---- */
-const HEAD='precision highp float;varying vec2 v;uniform sampler2D I;uniform vec2 S,O,P;uniform float T;\n';
+const HEAD='precision highp float;varying vec2 v;uniform sampler2D I;uniform vec2 S,O,P,H;uniform float T;\nvec4 ladit(vec3 c,vec2 u){float g=smoothstep(.10,.45,c.r-c.b),s=u.x*2.2+u.y*1.4-T*.35;vec3 h=mix(mix(vec3(1.,.50,.62),vec3(.78,.52,1.),.5+.5*sin(s*3.1)),vec3(1.,.74,.42),.5+.5*sin(s*2.3+2.));return vec4(c*(1.+H.x*(.03+.12*H.y))+H.x*(c*g*(h-.62)*(.35+.35*H.y)+h*.022*(.5+H.y)),1.);}\n';
 function foto(cv,src,frag,ax,ay,dust){
 const gl=cv.getContext('webgl',{alpha:true,antialias:false});if(!gl)return cv.remove();
 const mk=(v,f)=>{const p=gl.createProgram();for(const [t,c] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,c);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(src,gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);return p};
@@ -109,12 +124,12 @@ const A=mk('attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*
 const B=dust&&mk(`attribute vec4 a;uniform vec2 P;uniform float T,D;varying float k;void main(){float z=a.z;vec2 p=vec2(mod(a.x+T*.010*(.3+z)+1.,2.)-1.,mod(a.y+T*.022*(.3+z)+1.,2.)-1.);p+=P*vec2(-1.,1.)*.10*z;k=(.35+.65*sin(T*(.6+a.w)+a.w*40.)*.5+.3)*z;gl_Position=vec4(p,0.,1.);gl_PointSize=D*(1.2+z*z*7.);}`,'precision mediump float;varying float k;void main(){float d=distance(gl_PointCoord,vec2(.5));float o=smoothstep(.5,.0,d)*k*.75;gl_FragColor=vec4(vec3(1.,.72,.42)*o,o);}');
 const q=gl.createBuffer(),d=gl.createBuffer(),N=innerWidth<760?50:110;gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
 gl.bindBuffer(gl.ARRAY_BUFFER,d);gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from({length:N*4},(_,i)=>i%4<2?Math.random()*2-1:Math.random()),gl.STATIC_DRAW);
-const loc=(p,s)=>Object.fromEntries([...s].map(n=>[n,gl.getUniformLocation(p,n)])),UA=loc(A,'SOPT'),UB=B&&loc(B,'PTD'),aA=gl.getAttribLocation(A,'a'),aB=B?gl.getAttribLocation(B,'a'):0;
-let on=true,rf=0,x=0,y=0,tx=0,ty=0,ready=false,dp=1;const im=new Image();
+const loc=(p,s)=>Object.fromEntries([...s].map(n=>[n,gl.getUniformLocation(p,n)])),UA=loc(A,'SOPTH'),UB=B&&loc(B,'PTD'),aA=gl.getAttribLocation(A,'a'),aB=B?gl.getAttribLocation(B,'a'):0;
+let on=true,rf=0,x=0,y=0,tx=0,ty=0,ready=false,dp=1,tt=0,t0=0;const im=new Image();
 const size=()=>{const b=cv.getBoundingClientRect();dp=Math.min(devicePixelRatio||1,1.5)*Q;cv.width=Math.max(1,b.width*dp);cv.height=Math.max(1,b.height*dp);gl.viewport(0,0,cv.width,cv.height)};
-const draw=t=>{rf=0;if(!ready)return;pace(t);t/=1000;x+=(tx-x)*.06;y+=(ty-y)*.06;const r=cv.width/cv.height/(im.width/im.height),sx=Math.min(1,r),sy=Math.min(1,1/r);
+const draw=t=>{rf=0;if(!ready)return;pace(t);const mu=takt(t);t/=1000;tt+=Math.min(.1,Math.max(0,t-t0))*(1+mu[0]*.55);t0=t;x+=(tx-x)*.06;y+=(ty-y)*.06;const r=cv.width/cv.height/(im.width/im.height),sx=Math.min(1,r),sy=Math.min(1,1/r);
  gl.disable(gl.BLEND);gl.useProgram(A);gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.enableVertexAttribArray(aA);gl.vertexAttribPointer(aA,2,gl.FLOAT,false,0,0);
- gl.uniform2f(UA.S,sx,sy);gl.uniform2f(UA.O,(1-sx)*ax,(1-sy)*ay);gl.uniform2f(UA.P,x,y);gl.uniform1f(UA.T,t);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ gl.uniform2f(UA.S,sx,sy);gl.uniform2f(UA.O,(1-sx)*ax,(1-sy)*ay);gl.uniform2f(UA.P,x,y);gl.uniform1f(UA.T,tt);gl.uniform2f(UA.H,...mu);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
  if(B){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(B);gl.bindBuffer(gl.ARRAY_BUFFER,d);gl.enableVertexAttribArray(aB);gl.vertexAttribPointer(aB,4,gl.FLOAT,false,0,0);gl.uniform2f(UB.P,x,y);gl.uniform1f(UB.T,t);gl.uniform1f(UB.D,dp);gl.drawArrays(gl.POINTS,0,N)}
  if(on&&!calm)rf=requestAnimationFrame(draw)};
 const kick=()=>{if(!rf)rf=requestAnimationFrame(draw)};
@@ -140,7 +155,7 @@ void main(){vec2 u=v*S+O;
  float near=smoothstep(.42,.04,distance((u-vec2(.66,.5))*vec2(1.,.62),vec2(0.)));
  u+=P*(.004+.013*near);u=(u-.5)*.975+.5;
  vec3 c=pic(u);drop(c,u,vec2(.455,.235),.085,1.);drop(c,u,vec2(.835,.70),.115,1.7);drop(c,u,vec2(.945,.30),.062,2.6);drop(c,u,vec2(.500,.660),.040,.6);
- gl_FragColor=vec4(c,1.);}`,.74,.3,true);
+ gl_FragColor=ladit(c,u);}`,.74,.3,true);
 
 /* vlasy se vlní, ustupují před kurzorem, přes ně jde lesk a vedle nich plynou tenké zlaté prameny */
 foto($('vlasy'),'foto/vlasy.jpg',`
@@ -154,7 +169,7 @@ void main(){vec2 u=v*S+O,m=(P*.5+.5)*S+O;u+=P*.006;u=(u-.5)*.97+.5;
  float g=smoothstep(.12,.42,c.r-c.b),b=(q.x+q.y*.45-mod(T*.13,2.2)+.25)*6.;
  c+=c*g*(.38*exp(-b*b)+.20*exp(-dot(d,d)*7.))*(1.15-c.r);
  float n=0.;for(int i=0;i<8;i++)n+=nit(u,float(i));
- c+=vec3(1.,.74,.46)*n*.55*(1.-g*.7);gl_FragColor=vec4(c,1.);}`,.88,.4,true);
+ c+=vec3(1.,.74,.46)*n*.55*(1.-g*.7);gl_FragColor=ladit(c,u);}`,.88,.4,true);
 
 /* kolo trezoru se otáčí po 60° (šest ramen, proto se smyčka nepozná), po kovu běží světlo, hedvábí se vlní */
 foto($('trezor'),'foto/trezor.jpg',`
@@ -173,27 +188,28 @@ void main(){vec2 u=v*S+O;u+=P*.005;u=(u-.5)*.985+.5;vec2 p=u*Z;float r=length(p-
  c+=c*ko*(1.15*l1+.6*l2+.45*mm*min(1.,length(P)*2.))*smoothstep(90.,250.,r);
  float kl=smoothstep(.16,.05,c.r)*smoothstep(50.,38.,r);c+=vec3(1.,.66,.30)*kl*(.26+.18*sin(T*1.3));
  c+=vec3(1.,.60,.28)*exp(-r*r/5200.)*.10*(.6+.4*sin(T*1.3));
- gl_FragColor=vec4(c,1.);}`,.02,.45,true);
+ gl_FragColor=ladit(c,u);}`,.02,.45,true);
 
 /* ---- tenké linie v závěru: tři stuhy vlasových čar, které se kroutí a uhýbají kurzoru (polohu počítá grafická karta) ---- */
 {const cv=$('linie'),gl=cv.getContext('webgl',{alpha:true,antialias:true});
 if(!gl)cv.remove();else{
-const p=gl.createProgram();for(const [t,c] of [[gl.VERTEX_SHADER,`attribute vec2 a;uniform vec2 R,m;uniform float T,ex;uniform vec4 b;uniform vec3 c0,c1,c2;varying vec4 k;
+const p=gl.createProgram();for(const [t,c] of [[gl.VERTEX_SHADER,`attribute vec2 a;uniform vec2 R,m;uniform float T,ex;uniform vec2 H;uniform vec4 b;uniform vec3 c0,c1,c2;varying vec4 k;
 void main(){float s=a.x,o=a.y,ph=b.w,f=b.z,tw=cos(s*5.*f+T*.22+ph);
  float y=R.y*b.x+R.y*b.y*sin(s*4.2*f+T*.16+ph)+o*tw*R.y*.17+o*o*60.*sin(s*9.+T*.3+ph),x=s*R.x;
  vec2 d=vec2(x,y)-m;y+=(d.y<0.?-1.:1.)*46.*ex*exp(-dot(d,d)/15000.);
  vec3 c=s<.5?mix(c0,c1,smoothstep(.12,.5,s)):mix(c1,c2,smoothstep(.5,.88,s));
- float al=.8*(1.-abs(o)*1.3)*smoothstep(0.,.18,s)*smoothstep(1.,.82,s);k=vec4(c*al,al);
+ y+=H.x*(5.+15.*H.y)*sin(s*26.-T*2.2+o*7.)*smoothstep(0.,.3,s);c=mix(c,.62+.38*cos(6.2832*(s*1.1+o*.6-T*.05+vec3(0.,.33,.67))),H.x*.6);
+ float al=(.55+.30*H.x)*(1.-abs(o)*1.3)*smoothstep(0.,.18,s)*smoothstep(1.,.82,s);k=vec4(c*al,al);
  gl_Position=vec4(x/R.x*2.-1.,1.-y/R.y*2.,0.,1.);}`],[gl.FRAGMENT_SHADER,'precision mediump float;varying vec4 k;void main(){gl_FragColor=k;}']]){const h=gl.createShader(t);gl.shaderSource(h,c);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}
 gl.linkProgram(p);gl.useProgram(p);
 const K=innerWidth<760?16:30,M=140,v=[];for(let i=0;i<K;i++)for(let j=0;j<M;j++)v.push(j/(M-1),i/(K-1)-.5);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
 gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-const u=Object.fromEntries(['R','m','T','ex','b','c0','c1','c2'].map(n=>[n,gl.getUniformLocation(p,n)])),rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const u=Object.fromEntries(['R','m','T','ex','H','b','c0','c1','c2'].map(n=>[n,gl.getUniformLocation(p,n)])),rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 const S=[[[.20,.10,.9,0],['#dc8d55','#f3d3a6','#b0563f']],[[.55,.16,1.2,2.1],['#8e5bd0','#ecb27f','#e27a8f']],[[.86,.09,.8,4.2],['#4fb0b5','#f3d3a6','#dc8d55']]].map(([b,c])=>[b,c.map(rgb)]);
 let w=1,h=1,on=false,rf=0,mx=-999,my=-999,ex=0;
 const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5)*Math.max(.72,Q);w=r.width||1;h=r.height||1;cv.width=w*d;cv.height=h*d;gl.viewport(0,0,cv.width,cv.height)};
-const draw=ms=>{rf=0;pace(ms);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(u.R,w,h);gl.uniform2f(u.m,mx,my);gl.uniform1f(u.T,ms/1000);gl.uniform1f(u.ex,ex);
+const draw=ms=>{rf=0;pace(ms);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(u.R,w,h);gl.uniform2f(u.m,mx,my);gl.uniform1f(u.T,ms/1000);gl.uniform1f(u.ex,ex);gl.uniform2f(u.H,...takt(ms));
  const dark=root.dataset.theme!=='light';
  for(const [b,c] of S){gl.uniform4fv(u.b,b);c.forEach((x,i)=>gl.uniform3fv(u['c'+i],dark?x:x.map(q=>q*.80)));for(let i=0;i<K;i++)gl.drawArrays(gl.LINE_STRIP,i*M,M)}
  ex*=.985;if(on&&!calm)rf=requestAnimationFrame(draw)};
@@ -203,15 +219,15 @@ cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClient
 cv.addEventListener('webglcontextlost',()=>cv.remove());if(calm)$('mode').addEventListener('click',kick)}}
 
 /* ---- barevná stopa myši: svazek tenkých nití ---- */
-if(!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches){const cv=$('mys'),c=cv.getContext('2d'),N=9,M=26;let x=0,y=0,rf=0,seen=-1e9,hue=0,w,h;
-const T=[...Array(N)].map((_,i)=>({k:.34+i*.018,f:.50+i*.012,v:[0,0],p:[]}));
+if(!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches){const cv=$('mys'),c=cv.getContext('2d'),N=16,M=34;let x=0,y=0,rf=0,seen=-1e9,hue=0,w,h;
+const T=[...Array(N)].map((_,i)=>({k:.30+i*.011,f:.50+i*.008,v:[0,0],p:[]}));
 const size=()=>{const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0)};size();addEventListener('resize',size);
-const draw=ms=>{rf=0;c.clearRect(0,0,w,h);const a=Math.max(0,1-Math.max(0,ms-seen-120)/700),light=root.dataset.theme==='light';hue=(hue+1.1)%360;
- c.globalCompositeOperation=light?'source-over':'lighter';c.lineCap='round';c.lineWidth=1.1;
- T.forEach((t,i)=>{const p=t.p,a0=i/N*6.283+ms*.002;t.v[0]=(t.v[0]+(x+Math.cos(a0)*7-p[0][0])*t.k)*t.f;t.v[1]=(t.v[1]+(y+Math.sin(a0)*7-p[0][1])*t.k)*t.f;p[0][0]+=t.v[0];p[0][1]+=t.v[1];
-  for(let j=1;j<M;j++){p[j][0]+=(p[j-1][0]-p[j][0])*(.52-i*.012);p[j][1]+=(p[j-1][1]-p[j][1])*(.52-i*.012)}
-  if(!a)return;const g=c.createLinearGradient(...p[0],...p[M-1]),H=hue+i*36;g.addColorStop(0,`hsl(${H} 90% ${light?48:66}% / ${.85*a})`);g.addColorStop(1,`hsl(${H+70} 90% ${light?52:62}% / 0)`);c.strokeStyle=g;
+const draw=ms=>{rf=0;c.clearRect(0,0,w,h);const a=Math.max(0,1-Math.max(0,ms-seen-160)/1100),light=root.dataset.theme==='light';hue=(hue+1.1)%360;
+ c.globalCompositeOperation=light?'source-over':'lighter';c.lineCap='round';c.lineWidth=.55;
+ T.forEach((t,i)=>{const p=t.p,a0=i/N*6.283+ms*.002;t.v[0]=(t.v[0]+(x+Math.cos(a0)*11-p[0][0])*t.k)*t.f;t.v[1]=(t.v[1]+(y+Math.sin(a0)*11-p[0][1])*t.k)*t.f;p[0][0]+=t.v[0];p[0][1]+=t.v[1];
+  for(let j=1;j<M;j++){p[j][0]+=(p[j-1][0]-p[j][0])*(.54-i*.009);p[j][1]+=(p[j-1][1]-p[j][1])*(.54-i*.009)}
+  if(!a)return;const g=c.createLinearGradient(...p[0],...p[M-1]),H=hue+i*14;g.addColorStop(0,`hsl(${H} 90% ${light?46:72}% / ${(light?.55:.42)*a})`);g.addColorStop(1,`hsl(${H+90} 85% ${light?52:66}% / 0)`);c.strokeStyle=g;
   c.beginPath();c.moveTo(...p[0]);for(let j=1;j<M-1;j++)c.quadraticCurveTo(...p[j],(p[j][0]+p[j+1][0])/2,(p[j][1]+p[j+1][1])/2);c.stroke()});
  if(a)rf=requestAnimationFrame(draw)};
-addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const cold=performance.now()-seen>900;x=e.clientX;y=e.clientY;seen=performance.now();if(cold)for(const t of T){t.p=[...Array(M)].map(()=>[x,y]);t.v=[0,0]}if(!rf)rf=requestAnimationFrame(draw)},{passive:true})}
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const cold=performance.now()-seen>1250;x=e.clientX;y=e.clientY;seen=performance.now();if(cold)for(const t of T){t.p=[...Array(M)].map(()=>[x,y]);t.v=[0,0]}if(!rf)rf=requestAnimationFrame(draw)},{passive:true})}
 }

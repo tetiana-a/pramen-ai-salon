@@ -7,14 +7,13 @@
 <meta name="description" content="Pramen je chytrá asistentka pro kadeřnictví. Ve dne i v noci odpovídá na zprávy, řekne cenu a nabídne volný termín. Vy ho jen potvrdíte.">
 <meta property="og:title" content="Pramen, AI asistentka pro vlasová studia"><meta property="og:description" content="Pramen je chytrá asistentka pro kadeřnictví. Ve dne i v noci odpovídá na zprávy, řekne cenu a nabídne volný termín. Vy ho jen potvrdíte."><meta property="og:type" content="website"><meta property="og:image" content="https://tetiana-a.github.io/pramen-ai-salon/foto/hero.jpg">
 <script>try{const t=localStorage.getItem('pramen-theme');if(t==='light')document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Figtree:wght@400;500;600&family=Onest:wght@400;500;600&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+<link rel="preload" href="pisma/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23150b08'/%3E%3Cpath d='M10 27C8 15 12 6 21 5M15 27c-1-8 1-15 7-18M20 27c-1-5 0-9 4-12' stroke='%23ecb27f' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top gl"><a class="logo" href="#uvod">Pramen</a>
-<nav aria-label="Menu"><a href="#ukazka" data-i="nav1">Jak to funguje</a><a href="#funkce" data-i="nav2">Co umí</a><a href="#bot" data-i="nav3">Vyzkoušet</a><a href="#bezpeci" data-i="nav4">Bezpečí</a><a href="#projekt" data-i="nav5">Kdo za tím stojí</a></nav>
+<nav aria-label="Menu"><a href="#ukazka" data-i="nav1">Jak to funguje</a><a href="#funkce" data-i="nav2">Co umí</a><a href="#cena" data-i="nav3">Cena</a><a href="#bezpeci" data-i="nav4">Bezpečí</a><a href="#projekt" data-i="nav5">Kdo za tím stojí</a></nav>
 <div class="langs" role="group" data-ia="langs" aria-label="Jazyk"><button type="button" data-l="cs" lang="cs" title="Čeština">CZ</button><button type="button" data-l="en" lang="en" title="English">EN</button><button type="button" data-l="uk" lang="uk" title="Українська">UA</button><button type="button" data-l="ru" lang="ru" title="Русский">RU</button></div>
 <button class="mode" type="button" id="mode" data-ia="theme" aria-label="Přepnout světlý a tmavý vzhled"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M12 6.5a5.5 5.5 0 0 1 0 11M12 9.5a2.5 2.5 0 0 1 0 5"/></svg></button>
 <a class="btn fill" href="#kontakt" data-i="write">Napsat mi</a></header>
@@ -40,8 +39,14 @@
 
 <section class="band alt"><div class="in calc"><div><h2 data-i="calcH">Kolik času vám berou zprávy?</h2>
 <label for="q"><span data-i="calcQ">Dotazů za týden</span><output id="qo" for="q"></output></label><input type="range" id="q" min="5" max="120" step="5" value="35">
-<label for="t"><span data-i="calcT">Minut na jeden dotaz</span><output id="to" for="t"></output></label><input type="range" id="t" min="2" max="20" value="7"></div>
-<div><div class="big" id="hrs"></div><p id="hrst"></p><p class="note" style="margin-top:12px" data-i="calcN">Dotazy × minuty × 4,33 týdne. Část zpráv, například stížnosti a poškozené vlasy, budete dál řešit osobně.</p></div></div></section>
+<label for="t"><span data-i="calcT">Minut na jeden dotaz</span><output id="to" for="t"></output></label><input type="range" id="t" min="2" max="20" value="7">
+<label for="r"><span data-i="calcR">Cena vaší hodiny</span><output id="ro" for="r"></output></label><input type="range" id="r" min="200" max="1500" step="50" value="400"></div>
+<div><div class="big" id="hrs"></div><p id="hrst"></p><p class="kc" id="calcM"></p><p class="kc" id="calcB"></p><p class="note" style="margin-top:12px" data-i="calcN">Dotazy × minuty × 4,33 týdne. Část zpráv, například stížnosti a poškozené vlasy, budete dál řešit osobně.</p></div></div></section>
+
+<section class="band" id="cena"><div class="in"><h2 data-i="priceH">Kolik to stojí</h2><p class="lead" data-i="priceP">Jednou zaplatíte nastavení. Konečnou částku znáte dřív, než se rozhodnete.</p>
+<div class="vs" id="vs"></div>
+<div class="packs" id="packs"></div>
+<p class="note" data-i="priceN" style="margin-top:36px;max-width:80ch">Provoz (server a AI) platíte zvlášť podle spotřeby, částku vám spočítám předem. Ceny jsou orientační, přesnou nabídku dostanete po krátké zprávě. K ničemu vás nezavazuje.</p></div></section>
 
 <section class="band" id="galerie"><div class="in"><h2 data-i="galH">Vypadá i mluví jako váš salon</h2><p class="lead" data-i="galP">Fotky, barvy i způsob psaní upravím podle vás. Galerií můžete otáčet prstem.</p></div>
 <div class="ring" id="ring" role="group" data-ia="galA" aria-label="Galerie fotografií"><div class="spin" id="spin"></div></div>
@@ -65,7 +70,8 @@
 <div class="konec"><canvas id="linie" aria-hidden="true"></canvas>
 <section class="band" id="kontakt"><div class="in con"><div><h2 data-i="conH">Chcete ji ve svém salonu?</h2><p class="lead" data-i="conP">Napište mi pár vět o svém salonu. Ukážu vám, s čím pomůže, a cenu budete znát předem.</p>
 <dl><dt>Telegram</dt><dd><a href="https://t.me/tetiana_kotolup">@tetiana_kotolup</a></dd><dt data-i="mail">E-mail</dt><dd><a href="mailto:tetiana.kotolup.global@gmail.com">tetiana.kotolup.global@gmail.com</a></dd><dt>Portfolio</dt><dd><a href="https://tetianakotolup.com">tetianakotolup.com</a></dd></dl><img class="arch" id="arch" src="foto/praha.jpg" width="960" height="1280" loading="lazy" alt="Usměvavá žena s dlouhými blond vlnami v salonu"><p class="note" style="margin-top:28px" data-i="archN">Fotografii vytvořila umělá inteligence.</p></div>
-<form id="form"><label for="f-studio" data-i="f1">Název salonu a město</label><input id="f-studio" required maxlength="100" autocomplete="organization">
+<form id="form"><label for="f-balicek" data-i="f0">Co vás zajímá</label><select id="f-balicek"></select>
+<label for="f-studio" data-i="f1">Název salonu a město</label><input id="f-studio" required maxlength="100" autocomplete="organization">
 <label for="f-kanal" data-i="f2">Kde vám klientky píšou nejčastěji</label><select id="f-kanal"></select>
 <label for="f-text" data-i="f3">Co vás na objednávání nejvíc zdržuje</label><textarea id="f-text" rows="4" maxlength="800"></textarea>
 <div class="cta"><button class="btn fill" type="submit" data-i="fB">Připravit zprávu</button><button class="btn" type="button" id="copy" data-i="fC">Zkopírovat text</button></div>
@@ -73,6 +79,7 @@
 <footer><span data-i="foot">Pramen, portfoliový projekt Tetiany Kotolup</span><a href="#uvod" data-i="up">Zpět nahoru</a></footer></div>
 <div class="hudba-yt" id="hudbaYt" hidden></div>
 <button class="btn hudba" id="hudba" type="button" aria-pressed="false">♪ Hudba</button>
+<div id="aura" aria-hidden="true"><i></i><i></i><i></i></div>
 <canvas id="mys" aria-hidden="true"></canvas>
 <script src="i18n.js"></script>
 <script src="app.js"></script>
