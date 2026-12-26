@@ -48,6 +48,7 @@ a{color:inherit}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%}
 .hero .txt{position:relative;translate:calc(var(--px,0)*-14px) calc(var(--py,0)*-8px);padding:120px max(5vw,16px) 90px;width:min(680px,56%);margin-left:max(0px,(100vw - 1240px)/2 - 5vw)}
 h1{font-size:clamp(38px,5vw,68px)}
+:is(:lang(uk),:lang(ru)) h1{font-size:clamp(34px,4.1vw,56px)}
 .how{position:relative;list-style:none;margin:0 auto 34px;padding:0;width:min(1240px,90vw);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;perspective:1200px}
 .how li{position:relative;isolation:isolate;border-radius:28px;padding:20px 24px;translate:calc(var(--px,0)*10px) calc(var(--py,0)*8px);transform:rotateX(5deg)}.how li:nth-child(2){translate:calc(var(--px,0)*18px) calc(var(--py,0)*14px)}
 .how b{display:block;font-size:19px;font-weight:600;line-height:1.25}.how span{display:block;margin-top:4px;color:#f6e3d2}

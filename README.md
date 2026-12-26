@@ -20,6 +20,8 @@ Landing page and interactive demo for an AI receptionist that answers clients in
 ![Booking demo](docs/ukazka.jpg)
 ![Features](docs/funkce.jpg)
 ![Gallery](docs/galerie.jpg)
+![Vault](docs/bezpeci.jpg)
+![Closing section, light theme](docs/kontakt.jpg)
 
 ## The bot behind it
 
