@@ -86,7 +86,7 @@ function lang(l){L=I18N[l]||I18N.cs;l=I18N[l]?l:'cs';root.lang=l;mem('pramen-lan
  const bal=Math.max(0,$('f-balicek').selectedIndex);$('f-balicek').replaceChildren(...[L.f0x,...L.packs.map(p=>p[0]+', '+p[2])].map(x=>new Option(x,x)));$('f-balicek').selectedIndex=bal;
  $('packs').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{$('f-balicek').selectedIndex=i+1;$('kontakt').scrollIntoView();$('f-studio').focus({preventScroll:true})});
  const k=Math.max(0,$('f-kanal').selectedIndex);$('f-kanal').replaceChildren(...L.f2o.map(x=>new Option(x,x)));$('f-kanal').selectedIndex=k;
- [...sp.children].forEach((e,i)=>e.alt=i<5?L.alts[i]:'');$('arch').alt=L.arch;$('msg').textContent='';hudbaText();calc();begin(true)}
+ [...sp.children].forEach((e,i)=>e.alt=i<5?L.alts[i]:'');$('msg').textContent='';hudbaText();calc();begin(true)}
 for(const b of document.querySelectorAll('[data-l]'))b.onclick=()=>lang(b.dataset.l);
 
 /* ---- hudba: místní MP3 se začne načítat až po klepnutí ---- */
@@ -265,7 +265,7 @@ if(!gl)cv.remove();else{
 const p=gl.createProgram();for(const [t,c] of [[gl.VERTEX_SHADER,`attribute vec2 a;uniform vec2 R,m;uniform float T,ex;uniform vec2 H;uniform vec4 b;uniform vec3 c0,c1,c2;varying vec4 k;
 void main(){float s=a.x,o=a.y,ph=b.w,f=b.z,tw=cos(s*5.*f+T*.22+ph);
  float y=R.y*b.x+R.y*b.y*sin(s*4.2*f+T*.16+ph)+o*tw*R.y*.17+o*o*60.*sin(s*9.+T*.3+ph),x=s*R.x;
- vec2 d=vec2(x,y)-m;y+=(d.y<0.?-1.:1.)*46.*ex*exp(-dot(d,d)/15000.);
+ vec2 d=vec2(x,y)-m;y+=d.y/sqrt(d.y*d.y+2500.)*46.*ex*exp(-dot(d,d)/15000.);
  vec3 c=s<.5?mix(c0,c1,smoothstep(.12,.5,s)):mix(c1,c2,smoothstep(.5,.88,s));
  y+=H.x*(5.+15.*H.y)*sin(s*26.-T*2.2+o*7.)*smoothstep(0.,.3,s);c=mix(c,.62+.38*cos(6.2832*(s*1.1+o*.6-T*.05+vec3(0.,.33,.67))),H.x*.6);
  float al=(.55+.30*H.x)*(1.-abs(o)*1.3)*smoothstep(0.,.18,s)*smoothstep(1.,.82,s);k=vec4(c*al,al);
