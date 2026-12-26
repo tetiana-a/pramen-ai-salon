@@ -41,8 +41,8 @@ a{color:inherit}
 .btn.fill{background:linear-gradient(160deg,#ffdcb0,#e29a61 52%,#f4bf8c);color:var(--ink)}
 [data-theme=light] :is(.band:not(.dk),.cab .req) .btn,.req .btn{box-shadow:inset 0 1.5px 1px #fff,inset 0 0 0 1px #a85a2e4d,0 9px 20px #5b2f1c26}
 :focus-visible{outline:2px solid var(--copper);outline-offset:3px}
-@keyframes rise{from{translate:0 80px;scale:.96;opacity:.2}}
-@supports(animation-timeline:view()){.band h2,.demo>*,.calc>*,.steps li,.nums>*,form,.safe li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 24%}}
+@keyframes rise{from{translate:0 80px;scale:.96;opacity:.2}}@keyframes svit{from{opacity:.2}}
+@supports(animation-timeline:view()){.band h2,.demo>*,.calc>*,.steps li,.nums>*,form,.safe li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 24%}.band h2{animation-name:svit}}
 
 /* ---- hlavička ---- */
 .top{position:sticky;top:12px;z-index:20;display:flex;align-items:center;gap:18px;width:min(1280px,100% - 24px);height:64px;margin:12px auto -76px;padding:8px 8px 8px 26px;border-radius:99px;color:#f5eae0;background:linear-gradient(160deg,rgb(58 32 22/.78),rgb(16 8 6/.80));backdrop-filter:blur(18px) saturate(1.8);-webkit-backdrop-filter:blur(18px) saturate(1.8)}
