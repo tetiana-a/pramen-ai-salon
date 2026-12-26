@@ -1,6 +1,6 @@
 # Pramen: AI booking assistant for hair studios
 
-Landing page and interactive demo for an AI receptionist that answers clients in chat, quotes a price from the studio's price list, offers free slots and leaves the final decision to the stylist. The site is in Czech.
+Landing page and interactive demo for an AI receptionist that answers clients in chat, quotes a price from the studio's price list, offers free slots and leaves the final decision to the stylist. The site comes in Czech, English, Ukrainian and Russian, with a dark and a light theme.
 
 **Live site:** https://tetiana-a.github.io/pramen-ai-salon/
 
@@ -10,7 +10,9 @@ Landing page and interactive demo for an AI receptionist that answers clients in
 
 - **Playable booking.** Visitors choose a service as the client, confirm it in the stylist's cabinet and see the slot appear in the calendar. All data is made up and nothing is sent.
 - **Living hero photo.** A WebGL shader moves the hair, adds depth parallax and copper dust.
-- **3D hair.** 9,500 strands (about 4,000 on phones) drawn in raw WebGL 2 and reacting to the pointer.
+- **Living hair and vault photos.** WebGL shaders move the strands, turn the vault wheel in a seamless loop and run light over the metal.
+- **Fine lines.** Hair-thin ribbons in the closing section and a multicoloured thread trail behind the mouse.
+- **Four languages and two themes.** Texts live in `i18n.js`; the choice is remembered, and `?lang=en` links straight to a language.
 - **3D photo ring, floating glass cards and iPhone-style liquid-glass buttons** built with CSS 3D and backdrop filters.
 - **Glass droplets** in the hero that refract the photo behind them in real time.
 - **Time calculator** and an enquiry form that prepares a Telegram message. The form stores and sends nothing by itself.
@@ -42,6 +44,7 @@ python3 -m http.server 8000
 
 - Gallery photos come from Pexels under the [Pexels License](https://www.pexels.com/license/) and are illustrative: [Katia Damyan](https://www.pexels.com/photo/blonde-woman-standing-with-arms-crossed-in-dress-19908487/), [Alexander Krivitskiy](https://www.pexels.com/photo/shallow-focus-photo-of-hair-4066506/), [Konstantin Mishchenko](https://www.pexels.com/photo/a-woman-in-black-lace-top-with-curly-hair-6100174/), [Angel Rondon](https://www.pexels.com/photo/a-woman-with-long-wavy-hair-27604284/), [cottonbro studio](https://www.pexels.com/photo/photo-of-a-person-s-hand-touching-blond-hair-7440131/). Two of them were colour graded.
 - The hero photo and the portrait next to the form were generated with AI. Nobody in the photos is a client.
+- The hair and vault photos were supplied by the author. Music streams from the label's YouTube upload after a click; no audio files are used by the site.
 - Animations stop when the visitor prefers reduced motion.
 
 ## Author

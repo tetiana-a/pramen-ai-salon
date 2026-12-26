@@ -1,422 +1,80 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="cs" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pramen pro vlasová studia</title>
-<meta name="claude:search" content="Czech landing page for Pramen, an AI booking assistant for hair studios that works as a chat bot. Visitors play through a sample booking in a 3D phone, confirm it in the stylist's cabinet and watch it land in the calendar. Dark espresso, copper and iPhone-style glass look with a living hero photo, a rotating 3D photo ring, a moving 3D hair cascade, liquid-glass buttons, floating glass 3D cards, a time calculator, a security section and an enquiry form. Also a portfolio case study.">
+<title>Pramen, AI asistentka pro vlasová studia</title>
+<meta name="description" content="Pramen je chytrá asistentka pro kadeřnictví. Ve dne i v noci odpovídá na zprávy, řekne cenu a nabídne volný termín. Vy ho jen potvrdíte.">
+<meta property="og:title" content="Pramen, AI asistentka pro vlasová studia"><meta property="og:description" content="Pramen je chytrá asistentka pro kadeřnictví. Ve dne i v noci odpovídá na zprávy, řekne cenu a nabídne volný termín. Vy ho jen potvrdíte."><meta property="og:type" content="website"><meta property="og:image" content="https://tetiana-a.github.io/pramen-ai-salon/foto/hero.jpg">
+<script>try{const t=localStorage.getItem('pramen-theme');if(t==='light')document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--night:#170d0b;--cocoa:#2b1814;--bone:#f4e8dd;--ink:#26140f;--copper:#dc8d55;--blond:#f3d3a6;--soft:#d9c0b0}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--night);color:var(--bone);font:400 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
-.in{max-width:1240px;margin:auto}
-.bone{background:var(--bone);color:var(--ink)}.cop{background:var(--copper);color:var(--ink)}.coc{background:var(--cocoa)}
-h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,4.6vw,52px);max-width:18em}h3{font-size:25px}
-p{margin:0;max-width:62ch}.lead{margin-top:16px;font-size:18px}
-small,.note{font-size:14px}
-a{color:inherit}
-.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;border:0;border-radius:99px;color:inherit;font:600 16px/1.2 Figtree,sans-serif;text-decoration:none;cursor:pointer;transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
-.btn,.gl{--t:255 255 255;background:linear-gradient(160deg,rgb(var(--t)/.30),rgb(var(--t)/.09) 45%,rgb(var(--t)/.20));backdrop-filter:blur(9px) saturate(1.7) brightness(1.08);-webkit-backdrop-filter:blur(9px) saturate(1.7) brightness(1.08);box-shadow:inset 0 1.5px 1px #ffffffb0,inset 1px 0 1px #ffffff4d,inset -1px -1.5px 2px #ffffff40,inset 0 -9px 16px #ffffff14,0 12px 26px #0e060447}
-.btn::before,.gl::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(130px 80px at var(--mx,28%) var(--my,-10%),#ffffff80,#fff0 72%);transition:opacity .3s;opacity:.55}
-.btn:hover::before,.gl:hover::before{opacity:1}.btn:hover{transform:scale(1.045)}.btn:active{transform:scale(.95)}
-.btn.fill{--t:255 190 128;background:linear-gradient(160deg,rgb(255 208 158/.62),rgb(226 137 74/.42) 50%,rgb(255 190 128/.55));color:#fffaf3;text-shadow:0 1px 6px #4a1f0cb0}
-.bone .btn,.cab .req .btn,#kontakt .btn{box-shadow:inset 0 1.5px 1px #fff,inset -1px -1.5px 2px #ffffffa0,inset 0 0 0 1px #a85a2e47,0 9px 20px #5b2f1c38}
-.btn.dark{background:linear-gradient(160deg,rgb(255 214 170/.85),rgb(220 141 85/.72) 55%,rgb(245 185 132/.85));color:var(--ink)}
-:focus-visible{outline:3px solid var(--copper);outline-offset:3px}.cop :focus-visible{outline-color:var(--ink)}
-@keyframes rise{from{translate:0 80px;scale:.94;rotate:x 14deg}}
-@supports(animation-timeline:view()){.band h2,.demo>*,.calc>*,.steps li,.vault,.nums>*,form{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 26%}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Figtree:wght@400;500;600&family=Onest:wght@400;500;600&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23150b08'/%3E%3Cpath d='M10 27C8 15 12 6 21 5M15 27c-1-8 1-15 7-18M20 27c-1-5 0-9 4-12' stroke='%23ecb27f' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<style>
-.top{position:sticky;top:12px;z-index:20;display:flex;align-items:center;gap:26px;width:min(1240px,100% - 24px);margin:12px auto -80px;padding:8px 8px 8px 26px;border-radius:99px;background:linear-gradient(160deg,rgb(84 46 31/.80),rgb(34 16 11/.80));backdrop-filter:blur(16px) saturate(1.8);-webkit-backdrop-filter:blur(16px) saturate(1.8)}
-.logo{font:500 27px/1 "Bodoni Moda",serif;text-decoration:none;margin-right:auto}
-.top nav{display:flex;gap:26px}.top nav a{text-decoration:none;font-size:16px;padding:10px 0}.top nav a:hover{color:var(--blond)}
-.top .btn{min-height:48px;padding:8px 22px}
-@media(max-width:860px){.top nav{display:none}}
-.hero{position:relative;min-height:min(920px,100svh);display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:center;overflow:hidden;background:#1b0d08 url(foto/hero.jpg) 74% 30%/cover}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero .txt{position:relative;translate:calc(var(--px,0)*-14px) calc(var(--py,0)*-8px);padding:110px max(5vw,16px);width:min(660px,56%);margin-left:max(0px,(100vw - 1240px)/2 - 5vw)}
-h1{font-size:clamp(40px,5.2vw,70px)}
-.how{position:relative;list-style:none;margin:0 auto 34px;padding:0;width:min(1240px,90vw);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;perspective:1200px}
-.how li{position:relative;isolation:isolate;border-radius:28px;padding:20px 24px;translate:calc(var(--px,0)*10px) calc(var(--py,0)*8px);transform:rotateX(5deg)}.how li:nth-child(2){translate:calc(var(--px,0)*18px) calc(var(--py,0)*14px)}
-.how b{display:block;font-size:19px;line-height:1.25}.how span{display:block;margin-top:4px;color:#f6e3d2}
-.hero .lead{max-width:36ch;font-size:20px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:48px}.how li{padding:16px 20px;border-radius:24px}.hero{min-height:0;padding-top:min(92vw,460px);background:var(--night)}.hero canvas{height:min(116vw,560px);-webkit-mask:linear-gradient(#000 62%,#0000);mask:linear-gradient(#000 62%,#0000)}.hero .txt{width:auto;padding-block:56px 34px;background:linear-gradient(#170d0b00,var(--night) 110px)}}
-</style>
 <header class="top gl"><a class="logo" href="#uvod">Pramen</a>
-<nav aria-label="Hlavní"><a href="#ukazka">Jak to funguje</a><a href="#funkce">Co umí</a><a href="#bot">Vyzkoušet</a><a href="#bezpeci">Bezpečí</a><a href="#projekt">Kdo za tím stojí</a></nav>
-<a class="btn fill" href="#kontakt">Napsat mi</a></header>
+<nav aria-label="Menu"><a href="#ukazka" data-i="nav1">Jak to funguje</a><a href="#funkce" data-i="nav2">Co umí</a><a href="#bot" data-i="nav3">Vyzkoušet</a><a href="#bezpeci" data-i="nav4">Bezpečí</a><a href="#projekt" data-i="nav5">Kdo za tím stojí</a></nav>
+<div class="langs" role="group" data-ia="langs" aria-label="Jazyk"><button type="button" data-l="cs" lang="cs" title="Čeština">CZ</button><button type="button" data-l="en" lang="en" title="English">EN</button><button type="button" data-l="uk" lang="uk" title="Українська">UA</button><button type="button" data-l="ru" lang="ru" title="Русский">RU</button></div>
+<button class="mode" type="button" id="mode" data-ia="theme" aria-label="Přepnout světlý a tmavý vzhled"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M12 6.5a5.5 5.5 0 0 1 0 11M12 9.5a2.5 2.5 0 0 1 0 5"/></svg></button>
+<a class="btn fill" href="#kontakt" data-i="write">Napsat mi</a></header>
 <main>
-<section class="hero" id="uvod"><canvas id="live" aria-hidden="true"></canvas>
-<div class="txt"><h1>Klientka napíše. Asistentka ji objedná.</h1>
-<p class="lead">Pramen je chytrá asistentka pro kadeřnictví. Ve dne i v noci odpovídá na zprávy, řekne cenu a nabídne volný termín. Vy ho jen potvrdíte.</p>
-<div class="cta"><a class="btn fill" href="#ukazka">Zkusit objednání</a><a class="btn" href="#kontakt">Chci ji do salonu</a></div></div>
-<ol class="how"><li class="gl"><b>Klientka napíše</b><span>Kdykoli, i o půlnoci.</span></li><li class="gl"><b>Dostane cenu a termín</b><span>Podle vašeho ceníku a kalendáře.</span></li><li class="gl"><b>Vy klepnete na Potvrdit</b><span>Klientka má hned zprávu, že je objednaná.</span></li></ol></section>
+<section class="hero dk" id="uvod"><canvas id="live" aria-hidden="true"></canvas>
+<div class="txt"><h1 data-i="h1">Klientka napíše. Asistentka ji objedná.</h1>
+<p class="lead" data-i="lead">Pramen je chytrá asistentka pro kadeřnictví. Ve dne i v noci odpovídá na zprávy, řekne cenu a nabídne volný termín. Vy ho jen potvrdíte.</p>
+<div class="cta"><a class="btn fill" href="#ukazka" data-i="cta1">Zkusit objednání</a><a class="btn" href="#kontakt" data-i="cta2">Chci ji do salonu</a></div></div>
+<ol class="how"><li class="gl"><b data-i="how1">Klientka napíše</b><span data-i="how1p">Kdykoli, i o půlnoci.</span></li><li class="gl"><b data-i="how2">Dostane cenu a termín</b><span data-i="how2p">Podle vašeho ceníku a kalendáře.</span></li><li class="gl"><b data-i="how3">Vy klepnete na Potvrdit</b><span data-i="how3p">Klientka má hned zprávu, že je objednaná.</span></li></ol></section>
 
-<style>
-.demo{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(28px,5vw,76px);margin-top:44px;align-items:center;perspective:1600px}
-.phone{--rx:4deg;--ry:14deg;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .35s ease-out;border-radius:46px;padding:12px;background:linear-gradient(115deg,#7a4a33,#2a1611 30%,#120807 70%,#8c5a3f);box-shadow:-3px 2px 0 #5b3524,-6px 4px 0 #4a2a1d,-9px 6px 0 #391f15,-34px 44px 60px #26140f55}
-.scr{height:610px;border-radius:35px;background:radial-gradient(90% 40% at 90% 20%,#f7cfa6,#f7cfa600),radial-gradient(100% 50% at 0 95%,#e59a62,#e59a6200),#f8e6d6;color:var(--ink);display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
-.scr header{display:flex;align-items:center;gap:12px;padding:16px 18px;background:var(--cocoa);color:var(--bone)}
-.scr header b{display:block;line-height:1.2}.scr header small{color:var(--soft)}
-.ava{width:42px;height:42px;border-radius:50%;flex:none}
-.log{overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:8px}
-.m{max-width:84%;padding:10px 14px;border-radius:18px 18px 18px 5px;background:#fffffff0;box-shadow:0 3px 10px #5b2f1c1c;font-size:15.5px;line-height:1.42;white-space:pre-line;animation:pop .32s ease-out}
-.m.me{align-self:flex-end;background:var(--copper);border-radius:18px 18px 5px 18px}
-@keyframes pop{from{transform:translateY(10px) scale(.96);opacity:0}}
-.keys{padding:10px 12px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-height:128px;align-content:start}
-.keys button{min-height:48px;border:0;border-radius:99px;background:linear-gradient(160deg,#ffffffb8,#ffffff5c 50%,#ffffff96);box-shadow:inset 0 1.5px 1px #fff,inset 0 0 0 1px #ffffff80,0 6px 14px #5b2f1c33;transition:transform .25s cubic-bezier(.2,1.6,.4,1);color:var(--ink);font:600 15px/1.2 Figtree,sans-serif;padding:6px 8px;cursor:pointer}
-.keys button:hover{transform:scale(1.04)}.keys button:active{transform:scale(.95)}.keys button:only-child,.keys p{grid-column:1/-1}.keys p{font-size:15.5px;font-weight:600;color:#5b2f1c;padding:6px 4px}
-.cab{--rx:3deg;--ry:-9deg;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .35s ease-out;border-radius:26px;background:var(--cocoa);color:var(--bone);padding:clamp(18px,2.4vw,30px);box-shadow:3px 2px 0 #573326,6px 4px 0 #482a1f,9px 6px 0 #382017,34px 44px 60px #26140f55}
-.cab>h3{margin-bottom:16px}
-.req{border-radius:16px;background:var(--bone);color:var(--ink);padding:18px;min-height:206px}
-.req dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;margin:10px 0 14px;font-size:15.5px}.req dt{color:#7a5748}.req dd{margin:0;font-weight:500}
-.req .cta{margin:0;gap:8px}.req .btn{min-height:46px;padding:8px 18px}
-.day{margin-top:20px}.day h4{margin:0 0 8px;font:600 16px/1.3 Figtree,sans-serif}
-.rail{position:relative;height:74px;border-radius:12px;background:repeating-linear-gradient(90deg,#4c2d23 0 1px,#38201a 1px calc(100%/9))}
-.rail div{position:absolute;inset-block:7px;border-radius:8px;padding:7px 10px;background:#8f5b41;font-size:14px;line-height:1.25;overflow:hidden}
-.rail .new{background:var(--blond);color:var(--ink);animation:drop .55s cubic-bezier(.2,1.5,.4,1)}.rail .hold{background:repeating-linear-gradient(135deg,#b87849 0 8px,#a4683d 8px 16px)}
-@keyframes drop{from{transform:translateY(-46px);opacity:0}}
-.hrs{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:4px}
-@media(max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}.phone{--ry:5deg;width:100%;max-width:400px;margin:auto}.cab{--ry:0deg;--rx:0deg}.scr{height:560px}}
-</style>
-<section class="band bone" id="ukazka"><div class="in">
-<h2>Vyzkoušejte si objednání</h2>
-<p class="lead">V telefonu jste klientka: klepejte na odpovědi. Vedle jste kadeřnice: objednávku potvrďte, nebo odmítněte.</p>
+<section class="band" id="ukazka"><div class="in">
+<h2 data-i="demoH">Vyzkoušejte si objednání</h2>
+<p class="lead" data-i="demoP">V telefonu jste klientka: klepejte na odpovědi. Vedle jste kadeřnice: objednávku potvrďte, nebo odmítněte.</p>
 <div class="demo">
-<div class="phone" data-tilt="8"><div class="scr"><header><svg class="ava" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" fill="#dc8d55"/><path d="M10 42C8 22 14 9 25 8c9 0 13 8 9 17-3 7 2 11 1 17z" fill="#f3d3a6"/><path d="M16 42c-1-14 2-24 10-28M23 42c-1-9 1-18 7-24" stroke="#a85a2e" stroke-width="1.6" fill="none"/></svg><div><b>Pramen</b><small>asistentka ukázkového studia</small></div></header>
-<div class="log" id="log" aria-live="polite" tabindex="0" aria-label="Konverzace"></div><div class="keys" id="keys"></div></div></div>
-<div class="cab" data-tilt="5"><h3>Co vidíte vy v salonu</h3><div class="req" id="req" aria-live="polite"></div>
+<div class="phone" data-tilt="8"><div class="scr"><header><svg class="ava" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" fill="#dc8d55"/><path d="M10 42C8 22 14 9 25 8c9 0 13 8 9 17-3 7 2 11 1 17z" fill="#f3d3a6"/><path d="M16 42c-1-14 2-24 10-28M23 42c-1-9 1-18 7-24" stroke="#a85a2e" stroke-width="1.6" fill="none"/></svg><div><b>Pramen</b><small data-i="demoS">asistentka ukázkového studia</small></div></header>
+<div class="log" id="log" aria-live="polite" tabindex="0" data-ia="chat" aria-label="Konverzace"></div><div class="keys" id="keys"></div></div></div>
+<div class="cab dk" data-tilt="5"><h3 data-i="demoC">Co vidíte vy v salonu</h3><div class="req" id="req" aria-live="polite"></div>
 <div class="day"><h4 id="dayname"></h4><div class="rail" id="rail"></div><div class="hrs"><span>9</span><span>12</span><span>15</span><span>18</span></div></div></div>
-</div><p class="note" style="margin-top:36px">Ukázka s vymyšlenými cenami, jmény a termíny. Nic se neodesílá.</p>
+</div><p class="note" style="margin-top:36px" data-i="demoN">Ukázka s vymyšlenými cenami, jmény a termíny. Nic se neodesílá.</p>
 </div></section>
 
-<style>
-#funkce{background:#000}
-.shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(24px,4vw,60px);margin-top:56px}
-.sh{perspective:1000px;animation:lev 7s ease-in-out infinite}.sh:nth-child(2n){animation-delay:-2.3s}.sh:nth-child(3n){animation-delay:-4.6s}@keyframes lev{50%{transform:translateY(-12px)}}
-.sol{--rx:9deg;--ry:-17deg;position:relative;height:370px;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .4s ease-out}
-.sh:nth-child(3n) .sol{--ry:17deg}.sh:nth-child(3n+2) .sol{--ry:-4deg;--rx:13deg}
-.sol i,.sol .gl,.face{position:absolute;inset:0;border-radius:var(--r)}
-.sol i{border:1.5px solid #ffe2c238;background:#ffd9b00a}
-.sol .gl{overflow:hidden;isolation:isolate;background:linear-gradient(150deg,#ffe9d24d,#4a21122e 42%,#2a120a66);backdrop-filter:blur(7px) saturate(1.5);-webkit-backdrop-filter:blur(7px) saturate(1.5);box-shadow:inset 0 2px 1px #ffffffc0,inset 2px 0 2px #ffffff55,inset -2px -3px 3px #ffd2a566,inset 0 -26px 46px #ffb87a2e,0 34px 60px #0c0503a0}
-.sol .gl::before{background:radial-gradient(240px 190px at var(--mx,24%) var(--my,6%),#ffffff66,#fff0 70%)}
-.face{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 30px;transform-style:preserve-3d;text-shadow:0 2px 12px #170d0b}
-.face svg{width:128px;height:128px;padding:25px;border-radius:50%;margin-bottom:16px;transform:translateZ(60px);background:radial-gradient(circle at 32% 24%,#fff3e0 0,#f3c897 24%,#d98849 60%,#8a4522);box-shadow:inset -6px -9px 16px #6e371d80,inset 4px 5px 8px #ffffff90,0 22px 26px #0c050390}
-.face h3{transform:translateZ(38px);font-size:27px}.face p{font-size:17px;line-height:1.4;margin-top:8px;max-width:23ch;transform:translateZ(24px)}
-@media(max-width:980px){.shapes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.shapes{grid-template-columns:minmax(0,340px);justify-content:center}}
-</style>
-<section class="band" id="funkce"><div class="in"><h2>Co asistentka udělá za vás</h2><div class="shapes" id="shapes"></div></div></section>
+<section class="band" id="funkce"><div class="in"><h2 data-i="funH">Co asistentka udělá za vás</h2><div class="shapes" id="shapes"></div></div></section>
 
-<style>
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
-.calc label{display:flex;justify-content:space-between;gap:12px;margin-top:28px;font-weight:500}.calc output{font-weight:600}
-input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:0;cursor:grab}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:var(--ink)}input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:var(--ink)}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:32px;height:32px;margin-top:-13px;border-radius:50%;background:var(--bone);border:3px solid var(--ink)}input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--bone);border:3px solid var(--ink)}
-.big{font:500 clamp(84px,15vw,190px)/.9 "Bodoni Moda",serif;font-variant-numeric:lining-nums}
-.big+p{font-size:21px;margin-top:14px}
-@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band cop"><div class="in calc"><div><h2>Kolik času vám berou zprávy?</h2>
-<label for="q">Dotazů za týden<output id="qo" for="q"></output></label><input type="range" id="q" min="5" max="120" step="5" value="35">
-<label for="t">Minut na jeden dotaz<output id="to" for="t"></output></label><input type="range" id="t" min="2" max="20" value="7"></div>
-<div><div class="big" id="hrs"></div><p id="hrst"></p><p class="note" style="margin-top:12px">Dotazy × minuty × 4,33 týdne. Část zpráv, například stížnosti a poškozené vlasy, budete dál řešit osobně.</p></div></div></section>
+<section class="band alt"><div class="in calc"><div><h2 data-i="calcH">Kolik času vám berou zprávy?</h2>
+<label for="q"><span data-i="calcQ">Dotazů za týden</span><output id="qo" for="q"></output></label><input type="range" id="q" min="5" max="120" step="5" value="35">
+<label for="t"><span data-i="calcT">Minut na jeden dotaz</span><output id="to" for="t"></output></label><input type="range" id="t" min="2" max="20" value="7"></div>
+<div><div class="big" id="hrs"></div><p id="hrst"></p><p class="note" style="margin-top:12px" data-i="calcN">Dotazy × minuty × 4,33 týdne. Část zpráv, například stížnosti a poškozené vlasy, budete dál řešit osobně.</p></div></div></section>
 
-<style>
-#galerie{overflow:hidden;background:radial-gradient(60% 70% at 50% 62%,#6b3a25,var(--cocoa) 72%)}
-#galerie h2,#galerie .lead{margin-inline:auto;text-align:center}
-.ring{--w:290px;--z:500px;height:500px;margin-top:34px;perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none}.ring:active{cursor:grabbing}
-.spin{position:relative;width:var(--w);height:calc(var(--w)*4/3);margin:44px auto 0;transform-style:preserve-3d}
-.spin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:22px;box-shadow:0 0 0 1.5px #e9b27f66;backface-visibility:visible;pointer-events:none}
-.hudba{position:fixed;right:16px;bottom:16px;z-index:21;min-height:48px;padding:8px 20px;color:#fffaf3;background:linear-gradient(160deg,rgb(84 46 31/.88),rgb(34 16 11/.88))}
-.hudba-yt{position:fixed;right:16px;bottom:76px;z-index:21;width:300px;height:200px;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 20px 50px #0e0604a0}
-.hudba-yt[hidden]{display:none}.hudba-yt iframe{width:100%;height:100%;border:0}
-.turn{display:flex;justify-content:center;gap:12px}.turn .btn{width:56px;padding:0;font-size:22px}
-#galerie .note{text-align:center;margin:18px auto 0;color:var(--soft)}
-@media(max-width:700px){.ring{--w:172px;--z:300px;height:320px}}
-</style>
-<section class="band" id="galerie"><div class="in"><h2>Vypadá i mluví jako váš salon</h2><p class="lead">Fotky, barvy i způsob psaní upravím podle vás. Galerií můžete otáčet prstem.</p></div>
-<div class="ring" id="ring" role="group" aria-label="Galerie fotografií"><div class="spin" id="spin"></div></div>
-<div class="turn"><button class="btn" type="button" id="prev" aria-label="Předchozí fotografie">←</button><button class="btn" type="button" id="next" aria-label="Další fotografie">→</button></div><p class="note">Ilustrační fotografie z Pexels: <a href="https://www.pexels.com/photo/blonde-woman-standing-with-arms-crossed-in-dress-19908487/">Katia Damyan</a>, <a href="https://www.pexels.com/photo/shallow-focus-photo-of-hair-4066506/">Alexander Krivitskiy</a>, <a href="https://www.pexels.com/photo/a-woman-in-black-lace-top-with-curly-hair-6100174/">Konstantin Mishchenko</a>, <a href="https://www.pexels.com/photo/a-woman-with-long-wavy-hair-27604284/">Angel Rondon</a>, <a href="https://www.pexels.com/photo/photo-of-a-person-s-hand-touching-blond-hair-7440131/">cottonbro studio</a></p></section>
+<section class="band" id="galerie"><div class="in"><h2 data-i="galH">Vypadá i mluví jako váš salon</h2><p class="lead" data-i="galP">Fotky, barvy i způsob psaní upravím podle vás. Galerií můžete otáčet prstem.</p></div>
+<div class="ring" id="ring" role="group" data-ia="galA" aria-label="Galerie fotografií"><div class="spin" id="spin"></div></div>
+<div class="turn"><button class="btn" type="button" id="prev" data-ia="prev" aria-label="Předchozí fotografie">←</button><button class="btn" type="button" id="next" data-ia="next" aria-label="Další fotografie">→</button></div><p class="note"><span data-i="galN">Ilustrační fotografie z Pexels:</span> <a href="https://www.pexels.com/photo/blonde-woman-standing-with-arms-crossed-in-dress-19908487/">Katia Damyan</a>, <a href="https://www.pexels.com/photo/shallow-focus-photo-of-hair-4066506/">Alexander Krivitskiy</a>, <a href="https://www.pexels.com/photo/a-woman-in-black-lace-top-with-curly-hair-6100174/">Konstantin Mishchenko</a>, <a href="https://www.pexels.com/photo/a-woman-with-long-wavy-hair-27604284/">Angel Rondon</a>, <a href="https://www.pexels.com/photo/photo-of-a-person-s-hand-touching-blond-hair-7440131/">cottonbro studio</a></p></section>
 
-<style>
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:52px;list-style:none;padding:0;position:relative}
-.steps::before{content:"";position:absolute;left:0;right:0;top:26px;height:22px;background:repeating-radial-gradient(ellipse at 50% 160%,transparent 0 3px,#c9793f 3px 4.5px);border-radius:50px}
-.steps li{padding-right:26px}.steps b{position:relative;display:grid;place-items:center;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#f8dfbd,#dc8d55 52%,#8c4a26);color:var(--ink);font:500 31px/1 "Bodoni Moda",serif;box-shadow:0 14px 18px #26140f3d;margin-bottom:20px}
-.steps p{margin-top:8px}
-@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr);gap:26px}.steps::before{display:none}.steps li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:4px 18px;padding:0}.steps b{grid-row:span 2;margin:0}}
-</style>
-<section class="band bone"><div class="in"><h2>Jak začneme</h2><ol class="steps" id="steps"></ol></div></section>
+<section class="band"><div class="in"><h2 data-i="stepH">Jak začneme</h2><ol class="steps" id="steps"></ol></div></section>
 
-<style>
-.live{position:relative;overflow:hidden;background:radial-gradient(70% 90% at 76% 40%,#5a2f1f 0,#2b1712 50%,var(--night) 100%)}
-.live canvas{position:absolute;inset:0;width:100%;height:100%}
-.live .in{position:relative;min-height:480px;display:grid;align-content:center}.live .in>*{max-width:560px}
-.qr{display:flex;align-items:center;gap:20px;margin-top:30px}.qr svg{width:132px;height:132px;border-radius:16px;flex:none}.qr p{font-size:16px}
-@media(max-width:760px){.live{padding-top:min(122vw,590px)}.live canvas{height:min(112vw,540px)}.live .in{min-height:0}.qr svg{display:none}}
-</style>
-<section class="band live" id="bot"><canvas id="hair" aria-hidden="true"></canvas><div class="in"><h2>Napište jí doopravdy</h2><p class="lead">Asistentka už běží v aplikaci Telegram. Zeptejte se na cenu, pošlete fotku vlasů a vyberte si termín.</p>
-<div class="cta"><a class="btn fill" href="https://t.me/DashaHairHelper_4826_bot">Napsat asistentce</a></div>
-<div class="qr"><svg role="img" aria-label="QR kód s odkazem na bota" viewBox="0 0 33 33" class="segno"><path fill="#f4e8dd" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#26140f" d="M2 2.5h7m2 0h4m2 0h1m1 0h2m3 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m2 0h5m1 0h1m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h2m2 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m1 0h1m4 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h4m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h1m1 0h2m3 0h3m-20 1h1m1 0h1m1 0h1m1 0h1m3 0h3m1 0h1m1 0h2m1 0h2m3 0h1m2 0h1m-27 1h5m1 0h3m1 0h2m3 0h1m3 0h4m1 0h1m2 0h1m-23 1h2m1 0h1m1 0h3m7 0h1m1 0h2m1 0h3m-29 1h2m2 0h2m3 0h2m1 0h1m3 0h2m1 0h1m2 0h1m4 0h1m-28 1h1m3 0h8m3 0h1m1 0h1m2 0h3m2 0h1m1 0h2m-26 1h2m2 0h3m1 0h3m1 0h4m1 0h2m3 0h1m2 0h1m-27 1h1m2 0h3m1 0h4m1 0h1m1 0h1m1 0h1m1 0h6m1 0h2m-29 1h1m4 0h1m1 0h1m2 0h1m2 0h2m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m-27 1h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h2m-27 1h1m1 0h1m2 0h6m1 0h1m2 0h1m1 0h4m2 0h2m1 0h1m-29 1h1m2 0h4m3 0h1m2 0h1m2 0h1m5 0h1m4 0h2m-28 1h1m2 0h1m4 0h4m4 0h3m4 0h2m1 0h1m-28 1h1m3 0h4m1 0h2m6 0h1m2 0h5m-17 1h1m1 0h4m3 0h4m3 0h1m1 0h3m-29 1h7m3 0h1m3 0h1m1 0h5m1 0h1m1 0h2m1 0h2m-29 1h1m5 0h1m3 0h1m2 0h3m1 0h1m2 0h1m3 0h2m-26 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h2m4 0h5m2 0h2m-29 1h1m1 0h3m1 0h1m2 0h3m2 0h1m3 0h2m3 0h2m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h2m3 0h1m2 0h2m2 0h1m-29 1h1m5 0h1m2 0h5m1 0h7m1 0h1m3 0h1m-28 1h7m1 0h3m6 0h5m1 0h3m1 0h2"/></svg><p>Zkušební verze zatím odpovídá rusky a má vymyšlený ceník. Pro váš salon ji nastavím česky. Nepište skutečné osobní údaje ani neplaťte zálohu.</p></div></div></section>
+<section class="band foto dk" id="bot"><canvas id="vlasy" aria-hidden="true"></canvas><div class="in"><h2 data-i="botH">Napište jí doopravdy</h2><p class="lead" data-i="botP">Asistentka už běží v aplikaci Telegram. Zeptejte se na cenu, pošlete fotku vlasů a vyberte si termín.</p>
+<div class="cta"><a class="btn fill" href="https://t.me/DashaHairHelper_4826_bot" data-i="botB">Napsat asistentce</a></div>
+<div class="qr"><svg role="img" data-ia="botQ" aria-label="QR kód s odkazem na bota" viewBox="0 0 33 33" class="segno"><path fill="#f4e8dd" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#26140f" d="M2 2.5h7m2 0h4m2 0h1m1 0h2m3 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m2 0h5m1 0h1m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h2m2 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m1 0h1m4 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h4m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h1m1 0h2m3 0h3m-20 1h1m1 0h1m1 0h1m1 0h1m3 0h3m1 0h1m1 0h2m1 0h2m3 0h1m2 0h1m-27 1h5m1 0h3m1 0h2m3 0h1m3 0h4m1 0h1m2 0h1m-23 1h2m1 0h1m1 0h3m7 0h1m1 0h2m1 0h3m-29 1h2m2 0h2m3 0h2m1 0h1m3 0h2m1 0h1m2 0h1m4 0h1m-28 1h1m3 0h8m3 0h1m1 0h1m2 0h3m2 0h1m1 0h2m-26 1h2m2 0h3m1 0h3m1 0h4m1 0h2m3 0h1m2 0h1m-27 1h1m2 0h3m1 0h4m1 0h1m1 0h1m1 0h1m1 0h6m1 0h2m-29 1h1m4 0h1m1 0h1m2 0h1m2 0h2m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m-27 1h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h2m-27 1h1m1 0h1m2 0h6m1 0h1m2 0h1m1 0h4m2 0h2m1 0h1m-29 1h1m2 0h4m3 0h1m2 0h1m2 0h1m5 0h1m4 0h2m-28 1h1m2 0h1m4 0h4m4 0h3m4 0h2m1 0h1m-28 1h1m3 0h4m1 0h2m6 0h1m2 0h5m-17 1h1m1 0h4m3 0h4m3 0h1m1 0h3m-29 1h7m3 0h1m3 0h1m1 0h5m1 0h1m1 0h2m1 0h2m-29 1h1m5 0h1m3 0h1m2 0h3m1 0h1m2 0h1m3 0h2m-26 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h2m4 0h5m2 0h2m-29 1h1m1 0h3m1 0h1m2 0h3m2 0h1m3 0h2m3 0h2m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h2m3 0h1m2 0h2m2 0h1m-29 1h1m5 0h1m2 0h5m1 0h7m1 0h1m3 0h1m-28 1h7m1 0h3m6 0h5m1 0h3m1 0h2"/></svg><p class="note" data-i="botN">Zkušební verze zatím odpovídá rusky a má vymyšlený ceník. Pro váš salon ji nastavím česky. Nepište skutečné osobní údaje ani neplaťte zálohu.</p></div></div></section>
 
-<style>
-.safe{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,90px);align-items:center}
-.vault{width:100%;max-width:440px;margin:auto;display:block}
-.vault .dial{transform-origin:200px 200px;animation:turn 26s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
-.safe ul{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 34px}
-.safe h3{font-size:22px;color:var(--blond)}.safe li p{margin-top:6px;font-size:16px}
-@media(max-width:860px){.safe{grid-template-columns:minmax(0,1fr)}.vault{max-width:290px}}@media(max-width:560px){.safe ul{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band coc" id="bezpeci"><div class="in safe">
-<svg class="vault" viewBox="0 0 400 400" role="img" aria-label="Měděný trezor"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8dcb4"/><stop offset=".5" stop-color="#cf7f47"/><stop offset="1" stop-color="#6e371d"/></linearGradient><linearGradient id="g2" x1="1" y1="1" x2="0" y2="0"><stop stop-color="#efc08c"/><stop offset="1" stop-color="#7d4124"/></linearGradient></defs>
-<ellipse cx="212" cy="378" rx="150" ry="14" fill="#170d0b"/><circle cx="210" cy="208" r="172" fill="#5b2f1c"/><circle cx="200" cy="200" r="172" fill="url(#g1)"/><circle cx="200" cy="200" r="148" fill="url(#g2)"/><circle cx="200" cy="200" r="138" fill="#3a1f17"/>
-<g id="bolts"></g><g class="dial"><circle cx="200" cy="200" r="76" fill="url(#g1)"/><path d="M200 92v216M92 200h216M124 124l152 152M276 124 124 276" stroke="#e9b27f" stroke-width="13" stroke-linecap="round"/><circle cx="200" cy="200" r="54" fill="url(#g2)"/></g><circle cx="200" cy="200" r="30" fill="#26140f"/><path d="M200 184a9 9 0 0 1 5 16l4 17h-18l4-17a9 9 0 0 1 5-16z" fill="#f3d3a6"/></svg>
-<div><h2>Jak chráním údaje vašich klientek</h2><ul id="safe"></ul></div></div></section>
+<section class="band foto dk" id="bezpeci"><canvas id="trezor" aria-hidden="true"></canvas><div class="in safe"><div><h2 data-i="safeH">Jak chráním údaje vašich klientek</h2><ul id="safe"></ul></div></div></section>
 
-<style>
-.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);margin-top:36px}
-.case ul{padding-left:20px;margin:14px 0 0}.case li{margin-bottom:9px}.case h3{margin-bottom:12px}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px;border-top:1.5px solid var(--ink);padding-top:24px}
-.nums b{display:block;font:500 clamp(40px,6vw,76px)/1 "Bodoni Moda",serif;font-variant-numeric:lining-nums;color:#a34f20}
-details{border-top:1.5px solid #cfae99}details:last-child{border-bottom:1.5px solid #cfae99}
-summary{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:400 30px/1 "Bodoni Moda",serif}details[open] summary::after{content:"–"}details p{padding-bottom:18px}
-@media(max-width:760px){.case{grid-template-columns:minmax(0,1fr)}.nums{gap:14px}.nums span{font-size:15px;line-height:1.35;display:block}}
-</style>
-<section class="band bone" id="projekt"><div class="in"><h2>Navrhla a postavila Tetiana Kotolup</h2>
-<p class="lead">AI Automation a Full-Stack Developer z Brna. Pramen je můj portfoliový projekt: funkční prototyp, který se pro každé studio nastaví na míru.</p>
-<div class="nums"><div><b>2</b><span>boti: jeden pro klientky, druhý jen pro kadeřnici</span></div><div><b>50+</b><span>kroků v automatizaci n8n</span></div><div><b>24 + 2</b><span>hodiny předem odchází připomínky</span></div></div>
-<div class="case"><div><h3>Pro technicky zvídavé</h3><p>n8n řídí celý proces, AI agent vede rozhovor, Telegram Bot API doručuje zprávy a Google Kalendář hlídá volné termíny. Ceny a pravidla jsou v nastavení, AI si je nevymýšlí.</p>
-<h3 style="margin-top:30px">Co je vyzkoušené</h3><ul><li>Živý test: od zprávy klientky přes potvrzení až po událost v kalendáři.</li><li>Předání fotky a poškozených vlasů k rozhodnutí kadeřnici.</li><li>Připomínky, zrušení a výpadky služeb v testovacím prostředí.</li></ul></div>
-<div><h3 style="margin-bottom:18px">Na co se studia ptají</h3><div id="faq"></div></div></div></div></section>
-
-<style>
-#kontakt{background:linear-gradient(120deg,#f6dcb6,var(--copper) 70%,#b9683a);color:var(--ink)}
-.con{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px)}
-form{background:#fffaf5;border-radius:28px;padding:clamp(20px,3vw,38px);box-shadow:6px 7px 0 #8c4a26,30px 40px 50px #5b2f1c55}
-form label{display:block;font-weight:600;margin:0 0 6px}form input,form select,form textarea{width:100%;font:400 16px/1.4 Figtree,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #b98b70;border-radius:12px;padding:12px 14px;min-height:50px;margin-bottom:16px;color-scheme:light}
-form .cta{margin-top:4px}#msg{margin-top:14px;font-weight:500}
-.con dl{margin:30px 0 0}.con dt{font-size:15px}.con dd{margin:0 0 16px;font-size:19px;font-weight:600;overflow-wrap:anywhere}
-.arch{display:block;width:100%;max-width:400px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:220px 220px 32px 32px;margin-top:34px;box-shadow:0 0 0 1.5px #fff8,0 0 0 11px #ffffff3d,0 34px 50px #5b2f1c66}
-footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:15px;color:var(--soft)}
-@media(max-width:800px){.con{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="kontakt"><div class="in con"><div><h2>Chcete ji ve svém salonu?</h2><p class="lead">Napište mi pár vět o svém salonu. Ukážu vám, s čím pomůže, a cenu budete znát předem.</p>
-<dl><dt>Telegram</dt><dd><a href="https://t.me/tetiana_kotolup">@tetiana_kotolup</a></dd><dt>E-mail</dt><dd><a href="mailto:tetiana.kotolup.global@gmail.com">tetiana.kotolup.global@gmail.com</a></dd><dt>Portfolio</dt><dd><a href="https://tetianakotolup.com">tetianakotolup.com</a></dd></dl><img class="arch" src="foto/praha.jpg" width="960" height="1280" loading="lazy" alt="Usměvavá žena s dlouhými blond vlnami v salonu"><p class="note" style="margin-top:22px">Fotografii vytvořila umělá inteligence.</p></div>
-<form id="form"><label for="f-studio">Název salonu a město</label><input id="f-studio" required maxlength="100" autocomplete="organization">
-<label for="f-kanal">Kde vám klientky píšou nejčastěji</label><select id="f-kanal"><option>Instagram</option><option>WhatsApp</option><option>Facebook Messenger</option><option>Telegram</option><option>Telefon a SMS</option><option>Rezervační systém</option></select>
-<label for="f-text">Co vás na objednávání nejvíc zdržuje</label><textarea id="f-text" rows="4" maxlength="800"></textarea>
-<div class="cta"><button class="btn dark" type="submit">Připravit zprávu</button><button class="btn" type="button" id="copy">Zkopírovat text</button></div>
-<p id="msg" role="status"></p><p class="note">Formulář nic sám neodesílá. Zprávu odešlete vy v Telegramu nebo e-mailem.</p></form></div></section>
+<section class="band" id="projekt"><div class="in"><h2 data-i="whoH">Navrhla a postavila Tetiana Kotolup</h2>
+<p class="lead" data-i="whoP">AI Automation a Full-Stack Developer z Brna. Pramen je můj portfoliový projekt: funkční prototyp, který se pro každé studio nastaví na míru.</p>
+<div class="nums"><div><b>2</b><span data-i="num1">boti: jeden pro klientky, druhý jen pro kadeřnici</span></div><div><b>50+</b><span data-i="num2">kroků v automatizaci n8n</span></div><div><b>24 + 2</b><span data-i="num3">hodiny předem odchází připomínky</span></div></div>
+<div class="case"><div><h3 data-i="techH">Pro technicky zvídavé</h3><p data-i="techP">n8n řídí celý proces, AI agent vede rozhovor, Telegram Bot API doručuje zprávy a Google Kalendář hlídá volné termíny. Ceny a pravidla jsou v nastavení, AI si je nevymýšlí.</p>
+<h3 style="margin-top:30px" data-i="testH">Co je vyzkoušené</h3><ul><li data-i="test1">Živý test: od zprávy klientky přes potvrzení až po událost v kalendáři.</li><li data-i="test2">Předání fotky a poškozených vlasů k rozhodnutí kadeřnici.</li><li data-i="test3">Připomínky, zrušení a výpadky služeb v testovacím prostředí.</li></ul></div>
+<div><h3 style="margin-bottom:18px" data-i="faqH">Na co se studia ptají</h3><div id="faq"></div></div></div></div></section>
 </main>
-<footer><span>Pramen, portfoliový projekt Tetiany Kotolup</span><a href="#uvod">Zpět nahoru</a></footer>
+<div class="konec"><canvas id="linie" aria-hidden="true"></canvas>
+<section class="band" id="kontakt"><div class="in con"><div><h2 data-i="conH">Chcete ji ve svém salonu?</h2><p class="lead" data-i="conP">Napište mi pár vět o svém salonu. Ukážu vám, s čím pomůže, a cenu budete znát předem.</p>
+<dl><dt>Telegram</dt><dd><a href="https://t.me/tetiana_kotolup">@tetiana_kotolup</a></dd><dt data-i="mail">E-mail</dt><dd><a href="mailto:tetiana.kotolup.global@gmail.com">tetiana.kotolup.global@gmail.com</a></dd><dt>Portfolio</dt><dd><a href="https://tetianakotolup.com">tetianakotolup.com</a></dd></dl><img class="arch" id="arch" src="foto/praha.jpg" width="960" height="1280" loading="lazy" alt="Usměvavá žena s dlouhými blond vlnami v salonu"><p class="note" style="margin-top:28px" data-i="archN">Fotografii vytvořila umělá inteligence.</p></div>
+<form id="form"><label for="f-studio" data-i="f1">Název salonu a město</label><input id="f-studio" required maxlength="100" autocomplete="organization">
+<label for="f-kanal" data-i="f2">Kde vám klientky píšou nejčastěji</label><select id="f-kanal"></select>
+<label for="f-text" data-i="f3">Co vás na objednávání nejvíc zdržuje</label><textarea id="f-text" rows="4" maxlength="800"></textarea>
+<div class="cta"><button class="btn fill" type="submit" data-i="fB">Připravit zprávu</button><button class="btn" type="button" id="copy" data-i="fC">Zkopírovat text</button></div>
+<p id="msg" role="status"></p><p class="note" data-i="fN">Formulář nic sám neodesílá. Zprávu odešlete vy v Telegramu nebo e-mailem.</p></form></div></section>
+<footer><span data-i="foot">Pramen, portfoliový projekt Tetiany Kotolup</span><a href="#uvod" data-i="up">Zpět nahoru</a></footer></div>
 <div class="hudba-yt" id="hudbaYt" hidden></div>
 <button class="btn hudba" id="hudba" type="button" aria-pressed="false">♪ Hudba</button>
-<script>
-/* Skladba se přehrává z oficiálního kanálu interpreta na YouTube; před klepnutím se nic nenačítá */
-document.getElementById('hudba').addEventListener('click',e=>{const d=document.getElementById('hudbaYt'),on=d.hidden;d.hidden=!on;
-d.innerHTML=on?'<iframe src="https://www.youtube-nocookie.com/embed/WQzG7A60PPI?autoplay=1&loop=1&playlist=WQzG7A60PPI&rel=0" title="Blue Foundation – Eyes On Fire (Skeler Remix), YouTube" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>':'';
-e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'✕ Vypnout hudbu':'♪ Hudba'});
-</script>
-
-<script>
-{
-const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-/* ---- karty ---- */
-const ic={
-moon:'<path d="M72 12a50 50 0 1 0 38 70A44 44 0 0 1 72 12z" fill="#26140f"/><path d="m92 22 5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#fffaf5"/>',
-len:'<path d="M20 14c10 14-8 26 2 44M40 14c12 20-10 34 2 62M62 14c12 26-10 44 2 80M84 14c12 26-10 52 4 94" stroke="#26140f" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M84 14c12 26-10 52 4 94" stroke="#a34f20" stroke-width="9" stroke-linecap="round" fill="none"/>',
-photo:'<rect x="16" y="12" width="88" height="98" rx="8" fill="#fffaf5"/><rect x="24" y="20" width="72" height="66" rx="4" fill="#5b2f1c"/><path d="M44 86c-4-34 4-56 20-56s26 20 18 56z" fill="#f3d3a6"/><path d="M54 86c-2-22 2-38 9-46M66 86c-1-18 2-32 8-40" stroke="#a85a2e" stroke-width="3" fill="none"/>',
-ok:'<rect x="8" y="36" width="104" height="52" rx="26" fill="#26140f"/><circle cx="84" cy="62" r="21" fill="#f3d3a6"/><path d="m75 62 7 7 12-14" stroke="#26140f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-bell:'<path d="M60 12c22 0 32 16 32 38 0 20 6 28 12 34H16c6-6 12-14 12-34 0-22 10-38 32-38z" fill="#26140f"/><path d="M46 92a14 14 0 0 0 28 0z" fill="#a34f20"/><path d="M42 40c2-10 8-14 14-15" stroke="#f3d3a6" stroke-width="5" stroke-linecap="round" fill="none"/>',
-cal:'<rect x="12" y="20" width="96" height="88" rx="12" fill="#26140f"/><path d="M12 44h96" stroke="#a34f20" stroke-width="8"/><path d="M36 10v20M84 10v20" stroke="#fffaf5" stroke-width="7" stroke-linecap="round"/><g fill="#f3d3a6"><rect x="24" y="58" width="16" height="14" rx="3"/><rect x="52" y="58" width="16" height="14" rx="3"/><rect x="80" y="82" width="16" height="14" rx="3"/></g><rect x="52" y="82" width="16" height="14" rx="3" fill="#dc8d55"/>'};
-$('shapes').innerHTML=[
-['moon','Odpoví hned','Ve dne, večer i v noci.','170px 170px 26px 26px'],
-['len','Řekne cenu','Podle délky vlasů a vašeho ceníku.','70px'],
-['photo','Požádá o fotku','Vlasy uvidíte dřív, než klientka přijde.','150px 26px 150px 26px'],
-['ok','Zeptá se vás','Bez vašeho souhlasu nikoho neobjedná.','26px 150px 26px 150px'],
-['bell','Připomene návštěvu','Den předem a znovu dvě hodiny předtím.','50%'],
-['cal','Hlídá kalendář','Nabídne jen časy, kdy máte volno.','26px 26px 170px 170px']
-].map(([i,h,p,r])=>`<div class="sh" data-tilt="14" style="--r:${r}"><div class="sol">${[5,4,3,2,1].map(n=>`<i style="transform:translateZ(${-n*5}px)"></i>`).join('')}<div class="gl"></div><div class="face"><svg viewBox="0 0 120 120" aria-hidden="true">${ic[i]}</svg><h3>${h}</h3><p>${p}</p></div></div></div>`).join('');
-
-$('steps').innerHTML=[['Popovídáme si','Řeknete mi, co nabízíte, za kolik a kdy máte otevřeno.'],['Vše připravím','Nastavím odpovědi, ceník i kalendář. Vy nic neinstalujete.'],['Vyzkoušíte ji','Napíšete jí jako klientka. Co se vám nelíbí, opravím.'],['Pustíte ji ke klientkám','Odkaz dáte na Instagram nebo web. První týdny na ni dohlížím s vámi.']].map(([h,p],i)=>`<li><b>${i+1}</b><h3>${h}</h3><p>${p}</p></li>`).join('');
-$('safe').innerHTML=[['Objednávky vidíte jen vy','Přehled se otevře pouze v telefonu, který předem povolíte.'],['Hesla zvlášť','Přístup ke kalendáři je uložený odděleně, nikdy ne ve zprávách.'],['Jen nutné údaje','Jméno, termín, stav vlasů a případně fotka. Žádná rodná čísla ani platební karty.'],['Zdraví řešíte vy','Alergie, podráždění, těhotenství a stížnosti předá vám. Rady o zdraví nedává.'],['Pravidla GDPR','Před spuštěním doplníme informace pro klientky, dobu uložení a mazání údajů.'],['Když něco vypadne','Termín nepotvrdí naslepo. Upozorní vás, abyste odpověděla sama.']].map(([h,p])=>`<li><h3>${h}</h3><p>${p}</p></li>`).join('');
-$('faq').innerHTML=[['Funguje i na Instagramu nebo WhatsAppu?','Hotový prototyp běží v Telegramu. Další kanál se připojuje podle toho, kde vám klientky píšou, a předem ověříme podmínky i cenu dané služby.'],['Pozná klientka, že mluví s AI?','Ano. Pramen se představí jako virtuální asistentka a kdykoli předá rozhovor vám.'],['Potřebuji nový telefon nebo počítač?','Ne. Žádosti potvrzujete v mobilu, na Androidu i iPhonu.'],['Co když už mám rezervační systém?','Nejdřív zjistíme, zda ho lze propojit. Pokud ne, může Pramen odpovídat na dotazy a posílat klientky na váš rezervační odkaz.'],['Kolik to stojí?','Záleží na počtu služeb, kanálů a propojení. Dostanete zvlášť cenu nastavení a měsíční náklady na provoz.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
-$('bolts').innerHTML=[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return `<circle cx="${200+Math.cos(a)*160}" cy="${200+Math.sin(a)*160}" r="7" fill="#5b2f1c"/><circle cx="${198.5+Math.cos(a)*160}" cy="${198.5+Math.sin(a)*160}" r="5" fill="#f3d3a6"/>`}).join('');
-
-/* ---- kalkulačka ---- */
-const nf=n=>n.toLocaleString('cs-CZ');
-const calc=()=>{const q=+$('q').value,t=+$('t').value,h=Math.round(q*t*4.33/60);$('qo').textContent=nf(q);$('to').textContent=nf(t);$('hrs').textContent=nf(h);
- $('hrst').textContent=(h===1?'hodina':h>1&&h<5?'hodiny':'hodin')+' měsíčně strávíte psaním'};
-$('q').oninput=$('t').oninput=calc;calc();
-
-/* ---- ukázka rezervace ---- */
-const S={'Keratin':[2400,2900,3400,3],'Hloubková regenerace':[1600,1900,2300,2],'Botox na vlasy':[1900,2300,2700,2]},L=['Po ramena','Po lopatky','Do pasu'];
-const kc=n=>nf(n)+' Kč';
-const days=[];for(let d=new Date(),i=1;days.length<2;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(x.getDay()%7&&x.getDay()!==6)days.push(x)}
-const dn=d=>d.toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long'});
-let st,shown;
-const say=(t,me)=>{const m=document.createElement('div');m.className='m'+(me?' me':'');m.textContent=t;$('log').append(m);$('log').scrollTop=1e6};
-const keys=(o,f)=>{$('keys').replaceChildren(...o.map(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>{say(x,1);$('keys').replaceChildren();setTimeout(()=>f(x),calm?0:420)};return b}))};
-const info=t=>{const p=document.createElement('p');p.textContent=t;$('keys').replaceChildren(p)};
-const again=()=>{const b=document.createElement('button');b.type='button';b.textContent='Zkusit znovu od začátku';b.onclick=()=>begin();$('keys').replaceChildren(b)};
-function rail(day,cls){const base=day===days[0]?[[9,2,'Klára, střih'],[15,2,'Ema, regenerace']]:[[12,2,'Lucie, keratin']];
- if(cls)base.push([st.h,S[st.s][3],'Anna, '+st.s.toLowerCase(),cls]);$('dayname').textContent=dn(day);
- $('rail').innerHTML=base.map(([h,l,t,c])=>`<div class="${c||''}" style="left:${(h-9)/9*100}%;width:${l/9*100}%">${h}:00<br>${t}</div>`).join('')}
-function idle(){$('req').innerHTML='<h3>Čeká se na objednávku</h3><p style="margin-top:10px">Doklepejte odpovědi v telefonu. Objednávka se objeví tady, i s cenou a stavem vlasů.</p>'}
-function begin(first){st={};$('log').replaceChildren();idle();rail(days[0]);
- say('Dobrý den, jsem Pramen, virtuální asistentka studia. S čím vám mohu pomoci?');
- if(first){say('Chci hladší vlasy, jaké máte možnosti?',1)}
- say('Uhladit vlasy umí keratin. Regenerace a botox je hlavně vyživí. Co by vás zajímalo?');
- keys(Object.keys(S),s=>{st.s=s;say('Jak dlouhé máte vlasy?');keys(L,l=>{st.l=L.indexOf(l);say('Jsou odbarvené nebo zesvětlené?');keys(['Ano','Ne'],b=>{st.b=b;say('A jsou hodně poškozené, lámou se nebo třepí po celé délce?');keys(['Ano','Ne'],p=>{st.p=p;time()})})})})}
-function time(){const pr=S[st.s][st.l];say(`${st.s}, ${L[st.l].toLowerCase()}: orientačně ${kc(pr)}. Přesnou cenu potvrdí kadeřnice.`);
- if(st.p==='Ano')say('U poškozených vlasů rozhodne kadeřnice, zda je procedura vhodná.');say('Mám tyto volné termíny:');
- const o=[[days[0],11],[days[1],9],[days[1],15]].map(([d,h])=>({d,h,t:`${d.toLocaleDateString('cs-CZ',{weekday:'short',day:'numeric',month:'numeric'})} v ${h}:00`}));
- keys(o.map(x=>x.t),t=>{const x=o.find(y=>y.t===t);st.d=x.d;st.h=x.h;say('Termín vám držím. Jakmile ho kadeřnice potvrdí, napíšu vám.');info('Teď jste kadeřnice. Potvrďte objednávku v druhém okně.');ask()})}
-function ask(){rail(st.d,'hold');const rows=[['Klientka','Anna'],['Služba',`${st.s}, ${L[st.l].toLowerCase()}`],['Termín',`${dn(st.d)}, ${st.h}:00`],['Cena','orientačně '+kc(S[st.s][st.l])],['Vlasy',`${st.b==='Ano'?'odbarvené':'bez odbarvení'}, ${st.p==='Ano'?'hodně poškozené':'bez většího poškození'}`]];
- $('req').innerHTML=`<h3>${st.p==='Ano'?'Poškozené vlasy, rozhodněte':'Nová objednávka'}</h3><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl><div class="cta"><button class="btn dark" type="button" id="yes">Potvrdit</button><button class="btn" type="button" id="no">Odmítnout</button></div>`;
- $('yes').onclick=()=>{rail(st.d,'new');$('req').innerHTML=`<h3>Potvrzeno</h3><p style="margin-top:10px">Termín je v kalendáři a Anna dostala datum, cenu i adresu. Připomínka odejde den předem a dvě hodiny před návštěvou.</p>`;say(`Jste objednaná.\n${dn(st.d)} v ${st.h}:00\n${st.s}, orientačně ${kc(S[st.s][st.l])}\nTěšíme se na vás.`);again()};
- $('no').onclick=()=>{rail(st.d);$('req').innerHTML='<h3>Odmítnuto</h3><p style="margin-top:10px">Čas je zase volný. Klientka dostala zdvořilou zprávu a můžete jí napsat osobně.</p>';say('Tento termín bohužel nemůžeme potvrdit. Kadeřnice se vám ozve s jiným řešením.');again()}}
-begin(true);
-
-/* ---- lesk skla pod prstem ---- */
-addEventListener('pointermove',e=>{const h=e.target.closest?.('.btn,.gl,.sh'),b=h?.matches('.sh')?h.querySelector('.gl'):h;if(!b)return;const r=h.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)/r.width*100+'%');b.style.setProperty('--my',(e.clientY-r.top)/r.height*100+'%')},{passive:true});
-
-/* ---- naklánění ---- */
-if(!calm&&matchMedia('(hover:hover)').matches)for(const e of document.querySelectorAll('[data-tilt]')){const o=e.querySelector('.sol')||e,k=+e.dataset.tilt;
- e.addEventListener('pointermove',v=>{const r=e.getBoundingClientRect();o.style.setProperty('--ry',((v.clientX-r.left)/r.width-.5)*2*k+'deg');o.style.setProperty('--rx',-((v.clientY-r.top)/r.height-.5)*2*k+'deg')});
- e.addEventListener('pointerleave',()=>{o.style.removeProperty('--ry');o.style.removeProperty('--rx')})}
-
-/* ---- poptávka ---- */
-const text=()=>`Dobrý den, zajímá mě Pramen.\nStudio: ${$('f-studio').value.trim()}\nKlientky píšou: ${$('f-kanal').value}\n${$('f-text').value.trim()}`;
-$('form').onsubmit=e=>{e.preventDefault();const a=document.createElement('a');a.href='https://t.me/tetiana_kotolup?text='+encodeURIComponent(text());a.textContent='Otevřít zprávu v Telegramu';a.target='_blank';a.rel='noopener';$('msg').replaceChildren('Zpráva je připravená. ',a)};
-$('copy').onclick=()=>navigator.clipboard.writeText(text()).then(()=>$('msg').textContent='Text je zkopírovaný. Vložte ho do e-mailu.',()=>$('msg').textContent='Kopírování se nepovedlo. Napište prosím přímo na uvedený e-mail.');
-
-/* ---- 3D galerie ---- */
-{const F=[['19908487','Žena s dlouhými blond vlnami v saténových šatech'],['4066506','Detail hladkých lesklých vlasů'],['6100174','Žena s bohatými karamelovými vlnami'],['27604284','Žena s dlouhými hnědými vlasy a světlými konci'],['7440131','Ruka kadeřníka upravuje blond vlasy']],n=10,sp=$('spin');
-sp.innerHTML=[...Array(n)].map((_,i)=>`<img src="foto/pexels-${F[i%5][0]}.jpg" alt="${i<5?F[i][1]:''}" draggable="false" width="744" height="992" style="transform:rotateY(${i*36}deg) translateZ(var(--z))">`).join('');
-const im=[...sp.children];let a=-12,goal=null,vel=0,drag=null,vis=true,rf=0,last=0;
-const paint=()=>{sp.style.transform=`translateZ(calc(var(--z)*-1)) rotateX(-5deg) rotateY(${a}deg)`;im.forEach((e,i)=>{const c=Math.cos((i*36+a)*Math.PI/180);e.style.filter=`brightness(${(.34+.66*Math.max(0,(c+.35)/1.35)).toFixed(2)})`})};
-const tick=t=>{rf=0;const d=Math.min(50,t-last);last=t;if(goal!==null){a+=(goal-a)*.12;if(Math.abs(goal-a)<.1){a=goal;goal=null}}else if(drag===null){a+=vel;vel*=.95;if(!calm)a-=d*.007}paint();if(vis&&(!calm||goal!==null||Math.abs(vel)>.02))rf=requestAnimationFrame(tick)};
-const go=()=>{if(!rf){last=performance.now();rf=requestAnimationFrame(tick)}};
-const step=k=>{goal=Math.round(((goal??a)+k*36)/36)*36;vel=0;if(calm){a=goal;goal=null;paint()}else go()};
-$('prev').onclick=()=>step(1);$('next').onclick=()=>step(-1);
-$('ring').onpointerdown=e=>{drag=e.clientX;goal=null;vel=0;$('ring').setPointerCapture(e.pointerId)};
-$('ring').onpointermove=e=>{if(drag===null)return;vel=(e.clientX-drag)*.22;a+=vel;drag=e.clientX;paint()};
-$('ring').onpointerup=$('ring').onpointercancel=()=>{drag=null;go()};
-new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)go()}).observe($('ring'));paint()}
-
-/* ---- živá fotografie ---- */
-{const cv=$('live'),gl=cv.getContext('webgl',{alpha:true,antialias:false});
-if(gl){
-const mk=(v,f)=>{const p=gl.createProgram();for(const [t,c] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,c);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);return p};
-const A=mk('attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}',`precision highp float;varying vec2 v;uniform sampler2D I;uniform vec2 S,O,P;uniform float T;
-vec3 pic(vec2 u){
- float w=smoothstep(.70,1.,u.x),l=smoothstep(.56,.49,u.x)*smoothstep(.2,.45,u.y)*smoothstep(.47,.49,u.x);
- u+=w*vec2(.007*sin(u.y*10.-T*1.15+u.x*7.),.013*sin(u.x*13.-T*1.5+u.y*4.))+l*.004*vec2(sin(T*1.3+u.y*16.),0.);
- vec3 c=texture2D(I,clamp(u,.001,.999)).rgb;
- float cu=smoothstep(.14,.40,c.r-c.b)*smoothstep(.62,.72,u.x),b=(u.x+u.y*.35-mod(T*.16,2.4)+.35)*7.;
- return c+c*cu*.75*exp(-b*b);}
-void drop(inout vec3 c,vec2 u,vec2 o,float R,float k){
- o+=vec2(.008*sin(T*.5+k),.020*sin(T*.7+k*2.))-P*.02*k;vec2 d=(u-o)*vec2(1.78,1.);d.x*=1.+.05*sin(T*1.1+k);float q=length(d)/R;
- float sh=smoothstep(1.35,.9,length(d-vec2(.0,.02))/R);c*=1.-.35*sh;
- if(q<1.){vec2 n=d/R;float z=sqrt(1.-q*q);vec3 N=vec3(n,z);vec2 f=u-n*vec2(.56,1.)*R*(.35+1.5*pow(q,3.));
-  vec3 g=vec3(pic(f+n*.004).r,pic(f).g,pic(f-n*.004).b)*1.12+.025;
-  float fr=pow(1.-z,2.6),hi=pow(max(0.,dot(N,normalize(vec3(-.5,-.62,.6)))),46.),lo=pow(max(0.,dot(N,normalize(vec3(.55,.66,.35)))),9.);
-  g+=vec3(1.,.86,.70)*(fr*.55+hi*1.1+lo*.38);c=mix(c,g,smoothstep(1.,.975,q));}}
-void main(){vec2 u=v*S+O;
- float near=smoothstep(.42,.04,distance((u-vec2(.66,.5))*vec2(1.,.62),vec2(0.)));
- u+=P*(.004+.013*near);u=(u-.5)*.975+.5;
- vec3 c=pic(u);drop(c,u,vec2(.455,.235),.085,1.);drop(c,u,vec2(.835,.70),.115,1.7);drop(c,u,vec2(.945,.30),.062,2.6);drop(c,u,vec2(.500,.660),.040,.6);
- gl_FragColor=vec4(c,1.);}`);
-const B=mk(`attribute vec4 a;uniform vec2 P;uniform float T,D;varying float k;void main(){float z=a.z;vec2 p=vec2(mod(a.x+T*.010*(.3+z)+1.,2.)-1.,mod(a.y+T*.022*(.3+z)+1.,2.)-1.);p+=P*vec2(-1.,1.)*.10*z;k=(.35+.65*sin(T*(.6+a.w)+a.w*40.)*.5+.3)*z;gl_Position=vec4(p,0.,1.);gl_PointSize=D*(1.2+z*z*7.);}`,'precision mediump float;varying float k;void main(){float d=distance(gl_PointCoord,vec2(.5));float o=smoothstep(.5,.0,d)*k*.75;gl_FragColor=vec4(vec3(1.,.72,.42)*o,o);}');
-const q=gl.createBuffer(),d=gl.createBuffer(),N=innerWidth<760?50:110;gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-gl.bindBuffer(gl.ARRAY_BUFFER,d);gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from({length:N*4},(_,i)=>i%4<2?Math.random()*2-1:Math.random()),gl.STATIC_DRAW);
-const L=(p,n)=>gl.getUniformLocation(p,n),UA={S:L(A,'S'),O:L(A,'O'),P:L(A,'P'),T:L(A,'T')},UB={P:L(B,'P'),T:L(B,'T'),D:L(B,'D')},aA=gl.getAttribLocation(A,'a'),aB=gl.getAttribLocation(B,'a');
-let on=true,rf=0,x=0,y=0,tx=0,ty=0,ready=false,dp=1,im=new Image();
-const size=()=>{const b=cv.getBoundingClientRect();dp=Math.min(devicePixelRatio||1,1.75);cv.width=Math.max(1,b.width*dp);cv.height=Math.max(1,b.height*dp);gl.viewport(0,0,cv.width,cv.height)};
-const draw=t=>{rf=0;if(!ready)return;t/=1000;x+=(tx-x)*.06;y+=(ty-y)*.06;const r=cv.width/cv.height/(im.width/im.height),sx=Math.min(1,r),sy=Math.min(1,1/r);
- gl.disable(gl.BLEND);gl.useProgram(A);gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.enableVertexAttribArray(aA);gl.vertexAttribPointer(aA,2,gl.FLOAT,false,0,0);
- gl.uniform2f(UA.S,sx,sy);gl.uniform2f(UA.O,(1-sx)*.74,(1-sy)*.3);gl.uniform2f(UA.P,x,y);gl.uniform1f(UA.T,t);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
- gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(B);gl.bindBuffer(gl.ARRAY_BUFFER,d);gl.enableVertexAttribArray(aB);gl.vertexAttribPointer(aB,4,gl.FLOAT,false,0,0);gl.uniform2f(UB.P,x,y);gl.uniform1f(UB.T,t);gl.uniform1f(UB.D,dp);gl.drawArrays(gl.POINTS,0,N);
- if(on&&!calm)rf=requestAnimationFrame(draw)};
-const kick=()=>{if(!rf)rf=requestAnimationFrame(draw)};
-im.onload=()=>{try{gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);ready=true;size();kick()}catch{cv.remove()}};im.src='foto/hero.jpg';
-new ResizeObserver(()=>{size();kick()}).observe(cv);new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)kick()}).observe(cv);
-cv.parentElement.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();tx=(e.clientX-b.left)/b.width*2-1;ty=(e.clientY-b.top)/b.height*2-1;if(!calm){cv.parentElement.style.setProperty('--px',tx);cv.parentElement.style.setProperty('--py',ty)}});
-cv.addEventListener('webglcontextlost',()=>cv.remove());
-}}
-
-/* ---- vlasy ve WebGL ---- */
-const cv=$('hair'),gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true});
-if(gl){
-const vs=`#version 300 es
-precision highp float;
-in vec2 aV;in vec4 aL;in vec4 aO;
-uniform float uT,uA,uW,uS,uCx;uniform vec2 uP;out vec3 vC;
-const float F=1.9,CAM=5.;
-vec3 curve(float t){
- float k=t*(.86+.14*aO.z),w=smoothstep(0.,.35,k);
- float x=uCx+aL.x*uW*(.78+.34*k),y=3.05-5.3*k,z=aL.w;
- float ph=k*8.2+aL.y*.55;
- x+=(.10+.17*k)*w*sin(ph-uT*.55)*(.7+aL.z*.6);
- z+=(.10+.16*k)*w*cos(ph-uT*.55);
- float r=aO.y*(.42+.58*abs(sin(ph*.5+1.)))*mix(1.,.35,smoothstep(.82,1.,k)),a=aO.x+k*4.*(aL.z-.3);
- x+=r*cos(a);z+=r*sin(a);
- x+=(aO.z-.5)*.20*k*k+sin(uT*.4+aL.y*.2)*.10*k*k;
- vec2 d=vec2(x,y)-uP;x+=sign(d.x+.001)*.34*exp(-dot(d,d)*1.5)*uS*w;
- return vec3(x,y,z);}
-void main(){
- float t=aV.x;vec3 p=curve(t),q=curve(t+.012),T=normalize(q-p);
- vec4 c=vec4(p.x*F/uA,p.y*F,0.,CAM-p.z);c.z=c.w*1.02-1.;
- vec2 n=normalize(vec2(-T.y,T.x));
- c.xy+=n*aV.y*aO.w*(1.-.75*smoothstep(.7,1.,t))*F*vec2(1./uA,1.);
- gl_Position=c;
- vec3 Lg=normalize(vec3(-.55+uP.x*.12,.75,.75)),H=normalize(Lg+vec3(0,0,1));
- float th=dot(T,H)+(aO.z-.5)*.16,s=sqrt(max(0.,1.-th*th)),df=sqrt(max(0.,1.-pow(dot(T,Lg),2.)));
- float sh=smoothstep(-.42,.42,p.z);
- vec3 dk=vec3(.20,.075,.035),md=vec3(.66,.31,.13),bl=vec3(.95,.70,.40);
- vec3 b=mix(md,bl,clamp(aL.z*.55+aO.z*.35+t*.22-.12,0.,1.));
- vC=mix(dk,b,sh*(.25+.75*df))+vec3(1.,.82,.58)*pow(s,90.)*.34*sh+b*pow(s,14.)*.16*sh;
- vC*=mix(.45,1.,smoothstep(-.02,.22,t));vC=min(vC,vec3(.97,.76,.50));}`;
-const fs=`#version 300 es
-precision mediump float;in vec3 vC;out vec4 o;void main(){o=vec4(vC,1.);}`;
-const pr=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));gl.attachShader(pr,h)}
-gl.linkProgram(pr);gl.useProgram(pr);
-let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
-const small=innerWidth<760,K=small?44:76,M=small?90:125,N=K*M,SG=44,v=[],ins=new Float32Array(N*8);
-for(let i=0;i<=SG;i++)v.push(i/SG,-1,i/SG,1);
-for(let k=0,j=0;k<K;k++){const l=[(k+.5)/K*2-1+(rnd()-.5)*.06,k*1.05+rnd()*1.6,rnd(),(rnd()-.5)*.72];for(let m=0;m<M;m++,j+=8)ins.set([...l,rnd()*6.283,Math.sqrt(rnd())*.155,rnd(),.0028+rnd()*.0026],j)}
-const buf=(d,n,s,dv,off=[0])=>{gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);n.forEach((a,i)=>{const p=gl.getAttribLocation(pr,a);gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,s,gl.FLOAT,false,n.length*s*4,off[i]*4);gl.vertexAttribDivisor(p,dv)})};
-buf(new Float32Array(v),['aV'],2,0);buf(ins,['aL','aO'],4,1,[0,4]);
-const u=Object.fromEntries(['uT','uA','uW','uS','uCx','uP'].map(n=>[n,gl.getUniformLocation(pr,n)]));
-gl.enable(gl.DEPTH_TEST);
-let px=9,py=9,tx=9,ty=9,on=true,wind=0,raf=0,asp=1;
-const size=()=>{const d=Math.min(devicePixelRatio||1,1.75),r=cv.getBoundingClientRect();cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);asp=cv.width/cv.height;gl.viewport(0,0,cv.width,cv.height)};
-const draw=ms=>{raf=0;const half=5/1.9*asp,wide=asp>1.05;px+=(tx-px)*.08;py+=(ty-py)*.08;wind*=.985;
- gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
- gl.uniform1f(u.uT,ms/1000);gl.uniform1f(u.uA,asp);gl.uniform1f(u.uW,wide?half*.40:half*.74);gl.uniform1f(u.uCx,wide?half*.53:0);gl.uniform1f(u.uS,Math.min(1,wind));gl.uniform2f(u.uP,px,py);
- gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,(SG+1)*2,N);if(on&&!calm)raf=requestAnimationFrame(draw)};
-const kick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
-const roH=new ResizeObserver(()=>{size();kick()});roH.observe(cv);
-const ioH=new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)kick()});ioH.observe(cv);
-cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();tx=((e.clientX-r.left)/r.width*2-1)*5/1.9*asp;ty=(1-(e.clientY-r.top)/r.height*2)*5/1.9;if(px>8){px=tx;py=ty}wind=Math.min(1.2,wind+.12)});
-cv.addEventListener('webglcontextlost',e=>{e.preventDefault();on=false});
-}
-}
-</script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<canvas id="mys" aria-hidden="true"></canvas>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
