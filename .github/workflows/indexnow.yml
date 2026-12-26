@@ -1,0 +1,19 @@
+name: Notify IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'i18n.js', 'sitemap.xml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Wait until the key is published, then notify
+        run: |
+          U=https://tetiana-a.github.io/pramen-ai-salon/
+          K=dbefae3488332e5bb6dbf79848b3f48c
+          for i in $(seq 20); do [ "$(curl -fsS $U$K.txt)" = "$K" ] && break; sleep 15; done
+          curl -fsS -w '%{http_code}\n' -H 'Content-Type: application/json' https://api.indexnow.org/indexnow \
+            -d "{\"host\":\"tetiana-a.github.io\",\"key\":\"$K\",\"keyLocation\":\"$U$K.txt\",\"urlList\":[\"$U\"]}"
