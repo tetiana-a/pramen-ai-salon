@@ -209,10 +209,14 @@ footer{padding:28px max(5vw,16px) 90px;display:flex;flex-wrap:wrap;gap:10px 28px
 .lite .sh{animation:none}
 
 /* ---- hudba a stopa myši ---- */
-.hudba{position:fixed;right:16px;bottom:16px;z-index:21;min-height:48px;padding:8px 20px;color:#fffaf3;background:linear-gradient(160deg,rgb(84 46 31/.88),rgb(34 16 11/.88))}
-@media(max-width:620px){.hudba{width:48px;padding:0;font-size:18px}.hudba span{display:none}}
-.hudba-yt{position:fixed;right:16px;bottom:76px;z-index:21;width:300px;height:200px;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 20px 50px #0e0604a0}
-@media(max-width:620px){.hudba-yt{width:200px;height:200px}}.hudba-yt[hidden]{display:none}.hudba-yt iframe{width:100%;height:100%;border:0}
+.hudba{position:fixed;gap:7px;right:16px;bottom:16px;z-index:21;min-height:48px;padding:8px 20px;color:#fffaf3;background:linear-gradient(160deg,rgb(84 46 31/.88),rgb(34 16 11/.88))}
+@media(max-width:1240px){.hudba{width:48px;padding:0;font-size:18px}.hudba span{display:none}}
+
+.hudba i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:16px;height:20px}
+.hudba i::before{content:"♪"}
+.hudba[aria-busy=true] i::before{content:"…"}
+.hudba[aria-pressed=true][aria-busy=false] i::before{content:"";width:3px;height:16px;border-radius:4px;background:#ffe0b9;box-shadow:-5px 3px 0 -0.3px #f4c18c,5px 2px 0 -0.3px #f4c18c;transform:scaleY(calc(.55 + .65*var(--puls,0)))}
+#hudbaMsg:not(:empty){position:fixed;right:16px;bottom:76px;z-index:21;max-width:min(310px,calc(100vw - 32px));padding:12px 16px;border-radius:16px;background:#28140f;color:#fffaf3;font-size:15px}
 /* barevná záře: objeví se jen když hraje hudba, --puls posílá app.js v taktu */
 #aura{position:fixed;inset:0;z-index:19;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.6s}.hraje #aura{opacity:1}
 #aura i{position:absolute;width:90vmax;height:90vmax;left:var(--x);top:var(--y);margin:-45vmax;border-radius:50%;background:radial-gradient(closest-side,var(--c),#0000);opacity:calc(.55 + .45*var(--puls,0));animation:plyn 19s ease-in-out infinite alternate;animation-play-state:paused}.hraje #aura i{animation-play-state:running}

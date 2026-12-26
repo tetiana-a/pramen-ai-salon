@@ -89,18 +89,87 @@ function lang(l){L=I18N[l]||I18N.cs;l=I18N[l]?l:'cs';root.lang=l;mem('pramen-lan
  [...sp.children].forEach((e,i)=>e.alt=i<5?L.alts[i]:'');$('arch').alt=L.arch;$('msg').textContent='';hudbaText();calc();begin(true)}
 for(const b of document.querySelectorAll('[data-l]'))b.onclick=()=>lang(b.dataset.l);
 
-/* ---- hudba: hraje z YouTube vydavatele, před klepnutím se nic nenačítá ---- */
-const yt=$('hudbaYt');
-function hudbaText(){const on=!yt.hidden;const t=on?L.musicOff:L.music;$('hudba').innerHTML=`${on?'✕':'♪'}<span>&nbsp;${t}</span>`;$('hudba').setAttribute('aria-label',t);$('hudba').setAttribute('aria-pressed',on)}
-$('hudba').onclick=()=>{yt.hidden=!yt.hidden;song.on=false;root.classList.remove('hraje');yt.innerHTML=yt.hidden?'':'<iframe src="https://www.youtube-nocookie.com/embed/NBttaljVrYI?enablejsapi=1&autoplay=1&loop=1&playlist=NBttaljVrYI&rel=0" title="Lost Knights – U&amp;I, YouTube" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>';hudbaText();const f=yt.firstChild;if(f)f.onload=()=>f.contentWindow.postMessage('{"event":"listening","id":1}','https://www.youtube-nocookie.com')};
-/* přehrávač hlásí čas skladby; z něj se počítá takt (121 úderů za minutu) */
-const song={on:false,t:0,at:0,amt:0,last:0};
-addEventListener('message',e=>{if(e.origin!=='https://www.youtube-nocookie.com'||yt.hidden)return;let i;try{i=JSON.parse(e.data).info}catch{return}if(!i)return;
- if(typeof i.currentTime==='number'){song.t=i.currentTime;song.at=performance.now()}if(typeof i.playerState==='number'){song.on=i.playerState===1;root.classList.toggle('hraje',song.on);if(song.on)hum()}});
-/* vrací [jak moc hudba působí 0–1, síla úderu 0–1] */
-function takt(ms){const d=Math.min(100,ms-song.last);if(d>0){song.last=ms;song.amt+=((song.on?1:0)-song.amt)*Math.min(1,d/700)}
- const b=(song.t+(ms-song.at)/1000)*121/60;return[song.amt,song.on?Math.exp(-(((b%1)+1)%1)*3.2):0]}
-function hum(){if(calm)return;const f=ms=>{$('aura').style.setProperty('--puls',takt(ms)[1].toFixed(2));if(song.on)requestAnimationFrame(f)};requestAnimationFrame(f)}
+/* ---- hudba: místní MP3 se začne načítat až po klepnutí ---- */
+const track=$('skladba'),musicButton=$('hudba'),aura=$('aura'),notice=$('hudbaMsg');
+let ctx,analyser,bins,frame=0,pulse=0,level=0,lastBeat=0,playing=false,failed=false;
+function hudbaText(){
+ const active=!track.paused&&!failed, label=active?L.musicOff:L.music;
+ musicButton.querySelector('span').textContent=label;
+ musicButton.setAttribute('aria-label',label);
+ musicButton.title=label;
+ musicButton.setAttribute('aria-pressed',String(active));
+ musicButton.setAttribute('aria-busy',String(active&&!playing));
+ notice.textContent=failed?L.musicError:'';
+}
+// Zvuk připojíme přímo na výstup. Analyzátor jen čte nízké frekvence.
+function connectSound(){
+ const AudioCtx=window.AudioContext||window.webkitAudioContext;
+ if(calm||!AudioCtx)return;
+ try{
+  ctx??=new AudioCtx();
+  const attach=()=>{
+   if(analyser||ctx.state!=='running')return;
+   const node=ctx.createAnalyser();
+   node.fftSize=1024;
+   node.smoothingTimeConstant=.4;
+   node.maxDecibels=0;
+   const source=ctx.createMediaElementSource(track);
+   source.connect(ctx.destination);
+   source.connect(node);
+   bins=new Uint8Array(node.frequencyBinCount);
+   analyser=node;
+  };
+  if(ctx.state==='running')attach();
+  else ctx.resume().then(attach).catch(()=>{}); // Bez analyzátoru zůstane běžné přehrávání.
+ }catch{} // Některé prohlížeče podporují jen HTML audio.
+}
+// Jeden odečet na snímek pro záři, tlačítko a všechna viditelná plátna.
+function soundFrame(ms){
+ const dt=Math.max(0,Math.min(100,ms-lastBeat));lastBeat=ms;
+ let beat=.35+.25*Math.sin(track.currentTime*4);
+ if(analyser&&ctx.state==='running'){
+  analyser.getByteFrequencyData(bins);
+  const end=Math.ceil(180*analyser.fftSize/ctx.sampleRate);
+  let peak=0;
+  for(let i=1;i<=end;i++)peak=Math.max(peak,bins[i]);
+  beat=Math.max(0,(peak-115)/140)**2;
+ }
+ pulse+=(beat-pulse)*Math.min(1,dt/(beat>pulse?35:170));
+ const value=pulse.toFixed(3);
+ aura.style.setProperty('--puls',value);
+ musicButton.style.setProperty('--puls',value);
+ frame=requestAnimationFrame(soundFrame);
+}
+let lastFrame=0;
+function takt(ms){
+ const dt=Math.min(100,ms-lastFrame);
+ if(dt>0){lastFrame=ms;level+=((playing&&!calm?1:0)-level)*Math.min(1,dt/550)}
+ return [level,pulse];
+}
+function setPlaying(on){
+ playing=on;
+ const animate=playing&&!calm;
+ root.classList.toggle('hraje',animate);
+ if(animate&&!frame){lastBeat=performance.now();frame=requestAnimationFrame(soundFrame)}
+ if(!animate){
+  cancelAnimationFrame(frame);frame=0;pulse=0;
+  aura.style.removeProperty('--puls');
+  musicButton.style.removeProperty('--puls');
+ }
+ hudbaText();
+}
+function musicError(){failed=true;track.pause();setPlaying(false)}
+track.addEventListener('playing',()=>{if(!track.paused)setPlaying(true)});
+for(const type of ['pause','waiting','ended'])track.addEventListener(type,()=>setPlaying(false));
+track.addEventListener('error',musicError);
+musicButton.onclick=()=>{
+ if(!track.paused){track.pause();setPlaying(false);return}
+ failed=false;
+ if(!track.src||track.error)track.src=track.dataset.src;
+ connectSound();
+ track.play().catch(err=>{if(err.name!=='AbortError')musicError()});
+ hudbaText();
+};
 lang(new URLSearchParams(location.search).get('lang')||mem('pramen-lang')||'cs');
 
 /* ---- lesk skla pod prstem ---- */
