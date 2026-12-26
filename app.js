@@ -98,7 +98,7 @@ if(!calm&&matchMedia('(hover:hover)').matches)for(const e of document.querySelec
 
 /* ---- tempo: na slabším počítači sníží rozlišení pláten a vypne rozmazané sklo ---- */
 let Q=1,ema=16,cnt=0,lastT=0;const resizers=[];
-function pace(ms){const d=ms-lastT;lastT=ms;if(d<=0||d>250)return;ema+=(d-ema)*.08;if(++cnt>40&&ema>36&&Q>.5){Q=Q>.8?.72:.5;root.classList.add('lite');ema=16;cnt=0;resizers.forEach(f=>f())}}
+function pace(ms){const d=ms-lastT;lastT=ms;if(d<=0||d>250)return;ema+=(d-ema)*.08;if(++cnt>18&&ema>36&&Q>.5){Q=Q>.8?.72:.5;root.classList.add('lite');ema=16;cnt=0;resizers.forEach(f=>f())}}
 
 /* ---- živé fotografie (WebGL): cv plátno, src fotka, frag barva bodu u, ax/ay ukotvení výřezu ---- */
 const HEAD='precision highp float;varying vec2 v;uniform sampler2D I;uniform vec2 S,O,P;uniform float T;\n';
@@ -175,23 +175,32 @@ void main(){vec2 u=v*S+O;u+=P*.005;u=(u-.5)*.985+.5;vec2 p=u*Z;float r=length(p-
  c+=vec3(1.,.60,.28)*exp(-r*r/5200.)*.10*(.6+.4*sin(T*1.3));
  gl_FragColor=vec4(c,1.);}`,.02,.45,true);
 
-/* ---- tenké linie v závěru: tři stuhy vlasových čar, které se kroutí a uhýbají kurzoru ---- */
-{const cv=$('linie'),c=cv.getContext('2d');let K,M,w=0,h=0,on=false,rf=0,mx=-999,my=-999,ex=0;
-const R=[[.20,.10,.9,.00,['#dc8d55','#f3d3a6','#b0563f']],[.55,.16,1.2,2.1,['#8e5bd0','#ecb27f','#e27a8f']],[.86,.09,.8,4.2,['#4fb0b5','#f3d3a6','#dc8d55']]];
-const size=()=>{const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5)*Math.max(.72,Q);w=b.width;h=b.height;K=w<760?16:Q<1?18:26;M=w<760?28:Q<1?44:56;cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0)};
-const draw=ms=>{rf=0;pace(ms);const t=ms/1000;c.clearRect(0,0,w,h);c.lineWidth=.9;
- for(const [y0,am,f,ph,col] of R){const g=c.createLinearGradient(0,0,w,0);g.addColorStop(0,col[0]+'00');col.forEach((x,i)=>g.addColorStop(.18+i*.32,x));g.addColorStop(1,col[2]+'00');c.strokeStyle=g;
-  for(let i=0;i<K;i++){const o=i/(K-1)-.5;c.globalAlpha=.8*(1-Math.abs(o)*1.3);c.beginPath();
-   for(let j=0;j<=M;j++){const s=j/M,x=s*w,tw=Math.cos(s*5*f+t*.22+ph);
-    let y=h*y0+h*am*Math.sin(s*4.2*f+t*.16+ph)+o*tw*h*.17+o*o*60*Math.sin(s*9+t*.3+ph);
-    const dx=x-mx,dy=y-my;y+=Math.sign(dy||1)*46*ex*Math.exp(-(dx*dx+dy*dy)/15000);
-    j?c.lineTo(x,y):c.moveTo(x,y)}
-   c.stroke()}}
+/* ---- tenké linie v závěru: tři stuhy vlasových čar, které se kroutí a uhýbají kurzoru (polohu počítá grafická karta) ---- */
+{const cv=$('linie'),gl=cv.getContext('webgl',{alpha:true,antialias:true});
+if(!gl)cv.remove();else{
+const p=gl.createProgram();for(const [t,c] of [[gl.VERTEX_SHADER,`attribute vec2 a;uniform vec2 R,m;uniform float T,ex;uniform vec4 b;uniform vec3 c0,c1,c2;varying vec4 k;
+void main(){float s=a.x,o=a.y,ph=b.w,f=b.z,tw=cos(s*5.*f+T*.22+ph);
+ float y=R.y*b.x+R.y*b.y*sin(s*4.2*f+T*.16+ph)+o*tw*R.y*.17+o*o*60.*sin(s*9.+T*.3+ph),x=s*R.x;
+ vec2 d=vec2(x,y)-m;y+=(d.y<0.?-1.:1.)*46.*ex*exp(-dot(d,d)/15000.);
+ vec3 c=s<.5?mix(c0,c1,smoothstep(.12,.5,s)):mix(c1,c2,smoothstep(.5,.88,s));
+ float al=.8*(1.-abs(o)*1.3)*smoothstep(0.,.18,s)*smoothstep(1.,.82,s);k=vec4(c*al,al);
+ gl_Position=vec4(x/R.x*2.-1.,1.-y/R.y*2.,0.,1.);}`],[gl.FRAGMENT_SHADER,'precision mediump float;varying vec4 k;void main(){gl_FragColor=k;}']]){const h=gl.createShader(t);gl.shaderSource(h,c);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}
+gl.linkProgram(p);gl.useProgram(p);
+const K=innerWidth<760?16:30,M=140,v=[];for(let i=0;i<K;i++)for(let j=0;j<M;j++)v.push(j/(M-1),i/(K-1)-.5);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+const u=Object.fromEntries(['R','m','T','ex','b','c0','c1','c2'].map(n=>[n,gl.getUniformLocation(p,n)])),rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const S=[[[.20,.10,.9,0],['#dc8d55','#f3d3a6','#b0563f']],[[.55,.16,1.2,2.1],['#8e5bd0','#ecb27f','#e27a8f']],[[.86,.09,.8,4.2],['#4fb0b5','#f3d3a6','#dc8d55']]].map(([b,c])=>[b,c.map(rgb)]);
+let w=1,h=1,on=false,rf=0,mx=-999,my=-999,ex=0;
+const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5)*Math.max(.72,Q);w=r.width||1;h=r.height||1;cv.width=w*d;cv.height=h*d;gl.viewport(0,0,cv.width,cv.height)};
+const draw=ms=>{rf=0;pace(ms);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(u.R,w,h);gl.uniform2f(u.m,mx,my);gl.uniform1f(u.T,ms/1000);gl.uniform1f(u.ex,ex);
+ const dark=root.dataset.theme!=='light';
+ for(const [b,c] of S){gl.uniform4fv(u.b,b);c.forEach((x,i)=>gl.uniform3fv(u['c'+i],dark?x:x.map(q=>q*.80)));for(let i=0;i<K;i++)gl.drawArrays(gl.LINE_STRIP,i*M,M)}
  ex*=.985;if(on&&!calm)rf=requestAnimationFrame(draw)};
 const kick=()=>{if(!rf)rf=requestAnimationFrame(draw)};
 resizers.push(size);new ResizeObserver(()=>{size();kick()}).observe(cv);new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)kick()}).observe(cv);
-cv.parentElement.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;ex=Math.min(1,ex+.08)});
-if(calm)$('mode').addEventListener('click',kick)}
+cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;ex=Math.min(1,ex+.08)});
+cv.addEventListener('webglcontextlost',()=>cv.remove());if(calm)$('mode').addEventListener('click',kick)}}
 
 /* ---- barevná stopa myši: svazek tenkých nití ---- */
 if(!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches){const cv=$('mys'),c=cv.getContext('2d'),N=9,M=26;let x=0,y=0,rf=0,seen=-1e9,hue=0,w,h;
