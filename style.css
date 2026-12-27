@@ -257,3 +257,21 @@ footer{padding:28px max(5vw,16px) 90px;display:flex;flex-wrap:wrap;gap:10px 28px
 @media(max-width:980px){.dilna{grid-template-columns:minmax(0,1fr)}.volby{max-width:520px}.nahled{margin-top:20px}}
 @media(max-width:620px){.nahled{padding:0}.okno{--rx:0deg;--ry:0deg}.str{grid-template-columns:minmax(0,1fr)}.hl span{display:none}.uv{padding:12px 22px 22px}.str img{height:250px;border-radius:140px 0 0 0;order:0}.str dl{grid-template-columns:1fr;gap:8px;padding:16px 22px 96px}.str dl div{display:flex;justify-content:space-between;gap:12px}.chat{position:relative;width:calc(100% - 24px);margin:-76px auto 0;min-height:250px}.oznam{position:relative;right:0;top:0;width:calc(100% - 24px);margin:14px auto 0}
 #lista{display:inline-flex;position:fixed;left:16px;right:80px;bottom:16px;z-index:20;min-height:48px;padding:8px 14px;opacity:0;visibility:hidden;transform:translateY(20px);transition:transform .4s,opacity .3s,visibility .3s}#lista.je{opacity:1;visibility:visible;transform:none}}
+/* ---- telefon: vše v jedné svislici, bez naklánění ---- */
+@media(max-width:640px){
+.how li,.phone{transform:none}.phone{box-shadow:0 26px 50px #0c050455}
+.shapes{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:32px}
+.sh{animation:none;--r:26px!important}.sol{position:relative;height:auto;transform:none;animation:none}.sol i{display:none}
+.face{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);gap:2px 18px;padding:18px 20px;text-align:left;align-items:center}
+.face svg{grid-row:span 2;width:72px;height:72px;padding:14px;margin:0;transform:none;box-shadow:inset -3px -4px 8px #6e371d80,inset 2px 3px 4px #ffffff90}
+.face h3{transform:none;font-size:27px;align-self:end}.face p{transform:none;margin:0;max-width:none;align-self:start}
+.keys button:last-child:nth-child(odd){grid-column:1/-1}
+.hero .cta,form .cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero .cta{margin-right:68px}.hero .cta .btn,form .cta .fill,form .cta .odkaz{grid-column:1/-1}
+#bot .btn,.req .btn{width:100%}
+.rail div{padding:7px 5px;font-size:12.5px;letter-spacing:-.02em}
+#galerie h2,#galerie .lead,#galerie .note{text-align:left;margin-inline:0}
+form :is(input,select,textarea),.volby>input{padding-inline:0}.hl{padding-inline:22px}
+form select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%23dc8d55' stroke-width='1.6'/%3E%3C/svg%3E") right center/12px no-repeat}
+summary{padding-block:14px}
+.demo>*,.calc>*,.steps li,.nums>*,form,.safe li{animation-name:svit}
+}
